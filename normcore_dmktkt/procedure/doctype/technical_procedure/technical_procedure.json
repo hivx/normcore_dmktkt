@@ -1,0 +1,128 @@
+{
+  "doctype": "DocType",
+  "name": "Technical Procedure",
+  "module": "Procedure",
+  "naming_rule": "Expression",
+  "autoname": "format:PROC-.####",
+  "fields": [
+    {
+      "fieldname": "procedure_name",
+      "label": "Tên quy trình",
+      "fieldtype": "Data",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "medical_service",
+      "label": "Dịch vụ kỹ thuật",
+      "fieldtype": "Link",
+      "options": "Medical Service",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "version",
+      "label": "Phiên bản",
+      "fieldtype": "Data",
+      "reqd": 1,
+      "default": "v1.0"
+    },
+    {
+      "fieldname": "cb1",
+      "label": "",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "department",
+      "label": "Khoa/Phòng",
+      "fieldtype": "Link",
+      "options": "Department"
+    },
+    {
+      "fieldname": "total_steps",
+      "label": "Tổng số bước",
+      "fieldtype": "Int",
+      "read_only": 1
+    },
+    {
+      "fieldname": "total_time_minutes",
+      "label": "Tổng thời gian (phút)",
+      "fieldtype": "Float",
+      "read_only": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "sb_steps",
+      "label": "CÁC BƯỚC THỰC HIỆN",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "steps",
+      "label": "Các bước",
+      "fieldtype": "Table",
+      "options": "Procedure Step",
+      "reqd": 1
+    },
+    {
+      "fieldname": "sb_ref",
+      "label": "Tham chiếu",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "reference_document",
+      "label": "VB pháp lý",
+      "fieldtype": "Link",
+      "options": "Legal Document"
+    },
+    {
+      "fieldname": "description",
+      "label": "Mô tả chung",
+      "fieldtype": "Text Editor"
+    },
+    {
+      "fieldname": "amended_from",
+      "label": "Sửa đổi từ",
+      "fieldtype": "Link",
+      "options": "Technical Procedure",
+      "read_only": 1
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 1,
+      "submit": 1,
+      "amend": 1
+    },
+    {
+      "role": "Healthcare Administrator",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 0,
+      "submit": 1,
+      "amend": 1
+    },
+    {
+      "role": "Laboratory User",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 0,
+      "submit": 1,
+      "amend": 0
+    }
+  ],
+  "is_submittable": 1,
+  "istable": 0,
+  "issingle": 0,
+  "track_changes": 1,
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "engine": "InnoDB",
+  "creation": "2026-05-11 00:00:00",
+  "modified": "2026-05-11 00:00:00"
+}

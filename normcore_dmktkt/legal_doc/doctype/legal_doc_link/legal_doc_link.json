@@ -1,0 +1,41 @@
+{
+  "doctype": "DocType",
+  "name": "Legal Doc Link",
+  "module": "Legal Doc",
+  "naming_rule": "Expression",
+  "autoname": "hash",
+  "fields": [
+    {
+      "fieldname": "legal_document",
+      "label": "Văn bản PL",
+      "fieldtype": "Link",
+      "options": "Legal Document",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "document_number",
+      "label": "Số hiệu",
+      "fieldtype": "Data",
+      "read_only": 1,
+      "fetch_from": "legal_document.document_number",
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "clause",
+      "label": "Điều khoản",
+      "fieldtype": "Data",
+      "in_list_view": 1
+    }
+  ],
+  "permissions": [],
+  "is_submittable": 0,
+  "istable": 1,
+  "issingle": 0,
+  "track_changes": 1,
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "engine": "InnoDB",
+  "creation": "2026-05-11 00:00:00",
+  "modified": "2026-05-11 00:00:00"
+}

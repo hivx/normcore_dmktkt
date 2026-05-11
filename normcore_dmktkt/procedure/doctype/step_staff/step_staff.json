@@ -1,0 +1,64 @@
+{
+  "doctype": "DocType",
+  "name": "Step Staff",
+  "module": "Procedure",
+  "naming_rule": "Expression",
+  "autoname": "hash",
+  "fields": [
+    {
+      "fieldname": "staff_position",
+      "label": "Chức danh",
+      "fieldtype": "Link",
+      "options": "Staff Position",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "position_name",
+      "label": "Tên",
+      "fieldtype": "Data",
+      "read_only": 1,
+      "fetch_from": "staff_position.position_name",
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "quantity",
+      "label": "Số người",
+      "fieldtype": "Int",
+      "reqd": 1,
+      "default": "1",
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "time_minutes",
+      "label": "Thời gian (phút)",
+      "fieldtype": "Float",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "cost_per_minute",
+      "label": "CP/phút",
+      "fieldtype": "Currency",
+      "read_only": 1,
+      "fetch_from": "staff_position.cost_per_minute"
+    },
+    {
+      "fieldname": "total_cost",
+      "label": "Thành tiền",
+      "fieldtype": "Currency",
+      "read_only": 1,
+      "in_list_view": 1
+    }
+  ],
+  "permissions": [],
+  "is_submittable": 0,
+  "istable": 1,
+  "issingle": 0,
+  "track_changes": 1,
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "engine": "InnoDB",
+  "creation": "2026-05-11 00:00:00",
+  "modified": "2026-05-11 00:00:00"
+}

@@ -1,0 +1,128 @@
+{
+  "doctype": "DocType",
+  "name": "Reagent",
+  "module": "Master Data",
+  "naming_rule": "By fieldname",
+  "autoname": "field:reagent_code",
+  "fields": [
+    {
+      "fieldname": "reagent_code",
+      "label": "Mã hóa chất",
+      "fieldtype": "Data",
+      "reqd": 1,
+      "unique": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "reagent_name",
+      "label": "Tên hóa chất",
+      "fieldtype": "Data",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "manufacturer",
+      "label": "Hãng sản xuất",
+      "fieldtype": "Data"
+    },
+    {
+      "fieldname": "origin",
+      "label": "Xuất xứ",
+      "fieldtype": "Data"
+    },
+    {
+      "fieldname": "cb1",
+      "label": "",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "packaging_spec",
+      "label": "Quy cách đóng gói",
+      "fieldtype": "Data",
+      "reqd": 1
+    },
+    {
+      "fieldname": "tests_per_package",
+      "label": "Số test/quy cách",
+      "fieldtype": "Float"
+    },
+    {
+      "fieldname": "volume_per_package",
+      "label": "Thể tích/quy cách (ml)",
+      "fieldtype": "Float"
+    },
+    {
+      "fieldname": "sb1",
+      "label": "Giá",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "price_per_package",
+      "label": "Giá/quy cách (VNĐ)",
+      "fieldtype": "Currency",
+      "reqd": 1
+    },
+    {
+      "fieldname": "price_per_test",
+      "label": "Giá/test (VNĐ)",
+      "fieldtype": "Currency",
+      "read_only": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "cb2",
+      "label": "",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "price_per_ml",
+      "label": "Giá/ml (VNĐ)",
+      "fieldtype": "Currency",
+      "read_only": 1
+    },
+    {
+      "fieldname": "wastage_rate",
+      "label": "Tỷ lệ hao hụt (%)",
+      "fieldtype": "Percent",
+      "default": "5"
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 1,
+      "submit": 0,
+      "amend": 0
+    },
+    {
+      "role": "Accounts User",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 0,
+      "submit": 0,
+      "amend": 0
+    },
+    {
+      "role": "Healthcare Administrator",
+      "read": 1,
+      "write": 0,
+      "create": 0,
+      "delete": 0,
+      "submit": 0,
+      "amend": 0
+    }
+  ],
+  "is_submittable": 0,
+  "istable": 0,
+  "issingle": 0,
+  "track_changes": 1,
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "engine": "InnoDB",
+  "creation": "2026-05-11 00:00:00",
+  "modified": "2026-05-11 00:00:00"
+}

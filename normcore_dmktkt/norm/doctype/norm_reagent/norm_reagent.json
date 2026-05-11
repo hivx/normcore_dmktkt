@@ -1,0 +1,70 @@
+{
+  "doctype": "DocType",
+  "name": "Norm Reagent",
+  "module": "Norm",
+  "naming_rule": "Expression",
+  "autoname": "hash",
+  "fields": [
+    {
+      "fieldname": "reagent",
+      "label": "Hóa chất",
+      "fieldtype": "Link",
+      "options": "Reagent",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "reagent_name",
+      "label": "Tên",
+      "fieldtype": "Data",
+      "read_only": 1,
+      "fetch_from": "reagent.reagent_name",
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "quantity",
+      "label": "Số lượng",
+      "fieldtype": "Float",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "uom",
+      "label": "ĐVT sử dụng",
+      "fieldtype": "Select",
+      "options": "test\nml",
+      "default": "test",
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "unit_price",
+      "label": "Đơn giá/ĐVT",
+      "fieldtype": "Currency",
+      "read_only": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "wastage_rate",
+      "label": "Hao hụt (%)",
+      "fieldtype": "Percent",
+      "fetch_from": "reagent.wastage_rate"
+    },
+    {
+      "fieldname": "total_cost",
+      "label": "Thành tiền",
+      "fieldtype": "Currency",
+      "read_only": 1,
+      "in_list_view": 1
+    }
+  ],
+  "permissions": [],
+  "is_submittable": 0,
+  "istable": 1,
+  "issingle": 0,
+  "track_changes": 1,
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "engine": "InnoDB",
+  "creation": "2026-05-11 00:00:00",
+  "modified": "2026-05-11 00:00:00"
+}

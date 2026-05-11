@@ -1,0 +1,45 @@
+{
+  "doctype": "DocType",
+  "name": "Norm Overhead",
+  "module": "Norm",
+  "naming_rule": "Expression",
+  "autoname": "hash",
+  "fields": [
+    {
+      "fieldname": "overhead_type",
+      "label": "Loại CP",
+      "fieldtype": "Select",
+      "options": "Điện\nNước\nVệ sinh\nHành chính\nKiểm chuẩn\nĐào tạo\nKhác",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "description",
+      "label": "Mô tả",
+      "fieldtype": "Data",
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "amount",
+      "label": "Số tiền",
+      "fieldtype": "Currency",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "calculation_note",
+      "label": "Ghi chú tính toán",
+      "fieldtype": "Small Text"
+    }
+  ],
+  "permissions": [],
+  "is_submittable": 0,
+  "istable": 1,
+  "issingle": 0,
+  "track_changes": 1,
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "engine": "InnoDB",
+  "creation": "2026-05-11 00:00:00",
+  "modified": "2026-05-11 00:00:00"
+}

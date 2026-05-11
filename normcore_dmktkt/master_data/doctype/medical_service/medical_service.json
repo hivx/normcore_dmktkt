@@ -1,0 +1,133 @@
+{
+  "doctype": "DocType",
+  "name": "Medical Service",
+  "module": "Master Data",
+  "naming_rule": "By fieldname",
+  "autoname": "field:service_code",
+  "fields": [
+    {
+      "fieldname": "service_code",
+      "label": "Mã DVKT",
+      "fieldtype": "Data",
+      "reqd": 1,
+      "unique": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "service_name",
+      "label": "Tên dịch vụ",
+      "fieldtype": "Data",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "service_group",
+      "label": "Nhóm DVKT",
+      "fieldtype": "Select",
+      "options": "Xét nghiệm\nChẩn đoán hình ảnh\nThăm dò chức năng\nThủ thuật\nPhẫu thuật\nPhục hồi chức năng\nNội soi can thiệp\nKhác",
+      "reqd": 1,
+      "in_standard_filter": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "specialty",
+      "label": "Chuyên khoa",
+      "fieldtype": "Data"
+    },
+    {
+      "fieldname": "cb1",
+      "label": "",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "service_level",
+      "label": "Tuyến KCB",
+      "fieldtype": "Select",
+      "options": "Tuyến TW\nTuyến tỉnh\nTuyến huyện\nTuyến xã"
+    },
+    {
+      "fieldname": "bhyt_code",
+      "label": "Mã BHYT",
+      "fieldtype": "Data"
+    },
+    {
+      "fieldname": "bhyt_price",
+      "label": "Giá BHYT tham chiếu",
+      "fieldtype": "Currency"
+    },
+    {
+      "fieldname": "sb1",
+      "label": "",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "department",
+      "label": "Khoa/Phòng",
+      "fieldtype": "Link",
+      "options": "Department"
+    },
+    {
+      "fieldname": "is_active",
+      "label": "Đang hoạt động",
+      "fieldtype": "Check",
+      "default": "1"
+    },
+    {
+      "fieldname": "cb2",
+      "label": "",
+      "fieldtype": "Column Break"
+    },
+    {
+      "fieldname": "description",
+      "label": "Mô tả",
+      "fieldtype": "Text Editor"
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 1,
+      "submit": 0,
+      "amend": 0
+    },
+    {
+      "role": "Healthcare Administrator",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 0,
+      "submit": 0,
+      "amend": 0
+    },
+    {
+      "role": "Laboratory User",
+      "read": 1,
+      "write": 0,
+      "create": 0,
+      "delete": 0,
+      "submit": 0,
+      "amend": 0
+    },
+    {
+      "role": "Accounts User",
+      "read": 1,
+      "write": 0,
+      "create": 0,
+      "delete": 0,
+      "submit": 0,
+      "amend": 0
+    }
+  ],
+  "is_submittable": 0,
+  "istable": 0,
+  "issingle": 0,
+  "track_changes": 1,
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "engine": "InnoDB",
+  "creation": "2026-05-11 00:00:00",
+  "modified": "2026-05-11 00:00:00"
+}

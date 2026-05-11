@@ -1,0 +1,98 @@
+{
+  "doctype": "Workflow",
+  "name": "Norm Sheet Approval",
+  "document_type": "Norm Sheet",
+  "is_active": 1,
+  "override_status": 0,
+  "send_email_alert": 1,
+  "workflow_state_field": "workflow_state",
+  "states": [
+    {
+      "state": "Draft",
+      "doc_status": "0",
+      "allow_edit": "Laboratory User",
+      "style": ""
+    },
+    {
+      "state": "Submitted",
+      "doc_status": "0",
+      "allow_edit": "Healthcare Administrator",
+      "style": "Primary"
+    },
+    {
+      "state": "Reviewed",
+      "doc_status": "0",
+      "allow_edit": "Healthcare Administrator",
+      "style": "Warning"
+    },
+    {
+      "state": "Approved",
+      "doc_status": "1",
+      "allow_edit": "Healthcare Administrator",
+      "style": "Success"
+    },
+    {
+      "state": "Published",
+      "doc_status": "1",
+      "allow_edit": "",
+      "style": "Success"
+    },
+    {
+      "state": "Rejected",
+      "doc_status": "0",
+      "allow_edit": "Laboratory User",
+      "style": "Danger"
+    }
+  ],
+  "transitions": [
+    {
+      "state": "Draft",
+      "action": "Submit",
+      "next_state": "Submitted",
+      "allowed": "Laboratory User",
+      "allow_self_approval": 1
+    },
+    {
+      "state": "Submitted",
+      "action": "Review",
+      "next_state": "Reviewed",
+      "allowed": "Healthcare Administrator",
+      "allow_self_approval": 0
+    },
+    {
+      "state": "Submitted",
+      "action": "Reject",
+      "next_state": "Rejected",
+      "allowed": "Healthcare Administrator",
+      "allow_self_approval": 0
+    },
+    {
+      "state": "Reviewed",
+      "action": "Approve",
+      "next_state": "Approved",
+      "allowed": "Healthcare Administrator",
+      "allow_self_approval": 0
+    },
+    {
+      "state": "Reviewed",
+      "action": "Reject",
+      "next_state": "Rejected",
+      "allowed": "Healthcare Administrator",
+      "allow_self_approval": 0
+    },
+    {
+      "state": "Approved",
+      "action": "Publish",
+      "next_state": "Published",
+      "allowed": "Healthcare Administrator",
+      "allow_self_approval": 1
+    },
+    {
+      "state": "Rejected",
+      "action": "Revise",
+      "next_state": "Draft",
+      "allowed": "Laboratory User",
+      "allow_self_approval": 1
+    }
+  ]
+}

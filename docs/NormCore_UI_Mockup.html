@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NormCore ĐMKTKT — UI Mockup v2</title>
+<style>
+:root {
+  --primary: #2563EB; --primary-light: #DBEAFE; --primary-dark: #1D4ED8;
+  --accent: #10B981; --accent-light: #D1FAE5;
+  --warning: #F59E0B; --warning-light: #FEF3C7;
+  --danger: #EF4444; --danger-light: #FEE2E2;
+  --purple: #8B5CF6; --purple-light: #EDE9FE;
+  --orange: #F97316; --orange-light: #FFF7ED;
+  --teal: #14B8A6; --teal-light: #CCFBF1;
+  --bg: #F8FAFC; --surface: #FFFFFF;
+  --border: #E2E8F0; --border-light: #F1F5F9;
+  --text: #0F172A; --text-secondary: #64748B; --text-muted: #94A3B8;
+  --sidebar-bg: #0F172A; --sidebar-text: #CBD5E1; --sidebar-active: rgba(37,99,235,0.2);
+  --radius: 12px; --radius-sm: 8px;
+  --shadow: 0 1px 3px rgba(0,0,0,0.1), 0 1px 2px rgba(0,0,0,0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1);
+  --transition: all 0.2s ease;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.5;overflow:hidden;height:100vh}
+button{cursor:pointer;border:none;background:none;font:inherit}
+input,select,textarea{font:inherit}
+.app-layout{display:flex;height:100vh}
+
+/* ── Sidebar ── */
+.sidebar{width:260px;background:var(--sidebar-bg);display:flex;flex-direction:column;flex-shrink:0;transition:width .3s;z-index:100}
+.sidebar.collapsed{width:64px}
+.sidebar.collapsed .sidebar-label,.sidebar.collapsed .sidebar-header span,.sidebar.collapsed .sidebar-footer span,.sidebar.collapsed .module-header span{display:none}
+.sidebar.collapsed .sidebar-header{justify-content:center}
+.sidebar.collapsed .nav-item{justify-content:center;padding:10px}
+.sidebar.collapsed .nav-item svg{margin-right:0}
+.sidebar.collapsed .nav-item .badge{display:none}
+.sidebar-header{display:flex;align-items:center;padding:20px 16px;border-bottom:1px solid rgba(255,255,255,.08);gap:12px}
+.sidebar-header .logo{width:36px;height:36px;background:var(--primary);border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:16px;flex-shrink:0}
+.sidebar-header span{color:#fff;font-weight:600;font-size:16px;white-space:nowrap}
+.sidebar-nav{flex:1;overflow-y:auto;padding:12px 8px}
+.sidebar-nav::-webkit-scrollbar{width:4px}
+.sidebar-nav::-webkit-scrollbar-thumb{background:rgba(255,255,255,.15);border-radius:2px}
+.module-header{padding:8px 12px 4px;font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:var(--text-muted);font-weight:600;margin-top:8px}
+.nav-item{display:flex;align-items:center;padding:9px 12px;border-radius:var(--radius-sm);color:var(--sidebar-text);transition:var(--transition);margin-bottom:2px;white-space:nowrap;font-size:13.5px}
+.nav-item:hover{background:rgba(255,255,255,.06);color:#fff}
+.nav-item.active{background:var(--sidebar-active);color:#fff;font-weight:500}
+.nav-item svg{width:18px;height:18px;margin-right:10px;flex-shrink:0;opacity:.7}
+.nav-item.active svg{opacity:1}
+.nav-item .badge{margin-left:auto;background:var(--primary);color:#fff;font-size:11px;padding:1px 7px;border-radius:10px;font-weight:600}
+.sidebar-footer{padding:12px 16px;border-top:1px solid rgba(255,255,255,.08);display:flex;align-items:center;gap:10px}
+.sidebar-footer .avatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--purple));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:600;font-size:13px;flex-shrink:0}
+.sidebar-footer span{color:var(--sidebar-text);font-size:13px}
+
+/* ── Main ── */
+.main-content{flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0}
+.topbar{height:56px;background:var(--surface);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 24px;gap:16px;flex-shrink:0}
+.topbar .toggle-btn{width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:var(--radius-sm)}
+.topbar .toggle-btn:hover{background:var(--border-light)}
+.topbar .breadcrumb{display:flex;align-items:center;gap:6px;color:var(--text-secondary);font-size:13px}
+.topbar .breadcrumb .current{color:var(--text);font-weight:500}
+.topbar .search-box{margin-left:auto;display:flex;align-items:center;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-sm);padding:7px 12px;gap:8px;width:280px;transition:var(--transition)}
+.topbar .search-box:focus-within{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-light)}
+.topbar .search-box input{border:none;background:none;outline:none;flex:1;color:var(--text);font-size:13px}
+.topbar .search-box input::placeholder{color:var(--text-muted)}
+.topbar .topbar-actions{display:flex;gap:4px}
+.topbar .topbar-actions button{width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:var(--radius-sm);color:var(--text-secondary);position:relative}
+.topbar .topbar-actions button:hover{background:var(--border-light)}
+.notif-dot{position:absolute;top:7px;right:7px;width:8px;height:8px;background:var(--danger);border-radius:50%;border:2px solid var(--surface)}
+.page-content{flex:1;overflow-y:auto;padding:24px}
+.page-content::-webkit-scrollbar{width:6px}
+.page-content::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+
+/* ── Components ── */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;transition:var(--transition)}
+.card:hover{box-shadow:var(--shadow)}
+.card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.card-header h3{font-size:15px;font-weight:600}
+.card-header .card-action{font-size:13px;color:var(--primary);font-weight:500;cursor:pointer}
+.card-header .card-action:hover{text-decoration:underline}
+
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:24px}
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;transition:var(--transition)}
+.stat-card:hover{box-shadow:var(--shadow);transform:translateY(-1px)}
+.stat-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.stat-icon.blue{background:var(--primary-light);color:var(--primary)}
+.stat-icon.green{background:var(--accent-light);color:var(--accent)}
+.stat-icon.yellow{background:var(--warning-light);color:var(--warning)}
+.stat-icon.purple{background:var(--purple-light);color:var(--purple)}
+.stat-icon.orange{background:var(--orange-light);color:var(--orange)}
+.stat-icon.teal{background:var(--teal-light);color:var(--teal)}
+.stat-value{font-size:28px;font-weight:700;line-height:1.1;margin-bottom:4px}
+.stat-label{font-size:13px;color:var(--text-secondary)}
+.stat-change{font-size:12px;margin-top:8px;display:flex;align-items:center;gap:4px}
+.stat-change.up{color:var(--accent)}.stat-change.down{color:var(--danger)}
+
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:var(--radius-sm);font-size:13px;font-weight:500;transition:var(--transition);white-space:nowrap}
+.btn-primary{background:var(--primary);color:#fff}.btn-primary:hover{background:var(--primary-dark)}
+.btn-outline{border:1px solid var(--border);color:var(--text);background:var(--surface)}.btn-outline:hover{background:var(--bg);border-color:var(--text-muted)}
+.btn-success{background:var(--accent);color:#fff}.btn-success:hover{background:#059669}
+.btn-warning{background:var(--warning);color:#fff}
+.btn-danger{background:var(--danger);color:#fff}
+.btn-sm{padding:5px 10px;font-size:12px}
+.btn svg{width:16px;height:16px}
+
+.page-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
+.page-header h1{font-size:22px;font-weight:700}
+.page-header .actions{display:flex;gap:8px}
+
+.data-table{width:100%;border-collapse:collapse}
+.data-table th{text-align:left;padding:10px 12px;font-size:12px;font-weight:600;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.5px;border-bottom:2px solid var(--border);background:var(--bg)}
+.data-table td{padding:12px;border-bottom:1px solid var(--border-light);font-size:13.5px}
+.data-table tr:hover td{background:var(--border-light)}
+.data-table .code{font-family:'JetBrains Mono','Fira Code',monospace;font-size:12.5px;color:var(--primary);font-weight:500}
+.data-table .amount{font-family:'JetBrains Mono','Fira Code',monospace;font-size:13px;text-align:right}
+
+.status{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:500}
+.status::before{content:'';width:6px;height:6px;border-radius:50%}
+.status.draft{background:var(--border-light);color:var(--text-secondary)}.status.draft::before{background:var(--text-muted)}
+.status.pending{background:var(--warning-light);color:#B45309}.status.pending::before{background:var(--warning)}
+.status.approved{background:var(--accent-light);color:#065F46}.status.approved::before{background:var(--accent)}
+.status.rejected{background:var(--danger-light);color:#B91C1C}.status.rejected::before{background:var(--danger)}
+.status.submitted{background:var(--primary-light);color:var(--primary-dark)}.status.submitted::before{background:var(--primary)}
+.status.expired{background:var(--danger-light);color:#B91C1C}.status.expired::before{background:var(--danger)}
+.status.active{background:var(--accent-light);color:#065F46}.status.active::before{background:var(--accent)}
+
+.tabs{display:flex;gap:0;border-bottom:2px solid var(--border);margin-bottom:20px}
+.tab-btn{padding:10px 20px;font-size:13.5px;font-weight:500;color:var(--text-secondary);border-bottom:2px solid transparent;margin-bottom:-2px;transition:var(--transition)}
+.tab-btn:hover{color:var(--text)}.tab-btn.active{color:var(--primary);border-bottom-color:var(--primary)}
+
+.form-section{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:16px;overflow:hidden}
+.form-section-header{padding:14px 20px;background:var(--bg);border-bottom:1px solid var(--border);font-weight:600;font-size:14px;display:flex;align-items:center;gap:8px;cursor:pointer}
+.form-section-header svg{width:16px;height:16px;color:var(--text-secondary);flex-shrink:0}
+.form-section-body{padding:20px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.form-row.three{grid-template-columns:1fr 1fr 1fr}
+.form-row.four{grid-template-columns:1fr 1fr 1fr 1fr}
+.form-group label{display:block;font-size:12px;font-weight:500;color:var(--text-secondary);margin-bottom:6px;text-transform:uppercase;letter-spacing:.3px}
+.form-group label .req{color:var(--danger)}
+.form-control{width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:var(--radius-sm);font-size:14px;color:var(--text);background:var(--surface);transition:var(--transition)}
+.form-control:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-light)}
+.form-control.ro{background:var(--bg);color:var(--text-secondary);cursor:not-allowed}
+
+.summary-bar{display:flex;gap:24px;padding:16px 20px;background:linear-gradient(135deg,#0F172A,#1E293B);border-radius:var(--radius);margin-bottom:16px}
+.summary-item{text-align:center;flex:1}
+.summary-item .s-label{font-size:11px;color:#94A3B8;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.summary-item .s-value{font-size:20px;font-weight:700;color:#fff;font-family:'JetBrains Mono',monospace}
+.summary-item .s-value.hl{color:#34D399}.summary-item .s-value.dn{color:#F87171}
+.summary-divider{width:1px;background:rgba(255,255,255,.1)}
+
+.chart-bars{display:flex;align-items:flex-end;gap:8px;height:160px;padding:0 4px}
+.chart-bar-wrapper{flex:1;display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end}
+.chart-bar{width:100%;border-radius:4px 4px 0 0;transition:var(--transition);min-height:4px}
+.chart-bar:hover{opacity:.8}
+.chart-bar-label{font-size:11px;color:var(--text-muted);margin-top:8px;text-align:center}
+.chart-bar-value{font-size:10px;color:var(--text-secondary);text-align:center;margin-bottom:4px;font-weight:600}
+
+.donut-chart{width:140px;height:140px;border-radius:50%;position:relative;margin:0 auto}
+.donut-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--surface);width:80px;height:80px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.donut-center .dv{font-size:18px;font-weight:700}
+.donut-center .dl{font-size:10px;color:var(--text-muted)}
+.legend{margin-top:16px}.legend-item{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text-secondary);margin-bottom:6px}
+.legend-dot{width:10px;height:10px;border-radius:3px;flex-shrink:0}
+
+.workflow-steps{display:flex;align-items:center;gap:0;margin:16px 0}
+.workflow-step{display:flex;align-items:center;gap:8px;padding:8px 16px;border-radius:20px;font-size:13px;font-weight:500;background:var(--border-light);color:var(--text-muted);white-space:nowrap}
+.workflow-step.active{background:var(--primary-light);color:var(--primary)}
+.workflow-step.done{background:var(--accent-light);color:#065F46}
+.step-num{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;background:rgba(0,0,0,.08)}
+.workflow-step.active .step-num{background:var(--primary);color:#fff}
+.workflow-step.done .step-num{background:var(--accent);color:#fff}
+.workflow-arrow{width:24px;display:flex;align-items:center;justify-content:center;color:var(--text-muted)}
+
+.filter-bar{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;align-items:center}
+.filter-chip{padding:6px 14px;border-radius:20px;font-size:13px;border:1px solid var(--border);color:var(--text-secondary);background:var(--surface);transition:var(--transition)}
+.filter-chip:hover{border-color:var(--primary);color:var(--primary)}
+.filter-chip.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+
+.quick-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.quick-action{display:flex;flex-direction:column;align-items:center;gap:8px;padding:20px 12px;border-radius:var(--radius);border:1px solid var(--border);background:var(--surface);transition:var(--transition);text-align:center}
+.quick-action:hover{border-color:var(--primary);box-shadow:var(--shadow);transform:translateY(-2px)}
+.qa-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center}
+.qa-label{font-size:13px;font-weight:500}
+
+.activity-item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--border-light)}
+.activity-item:last-child{border-bottom:none}
+.activity-dot{width:8px;height:8px;border-radius:50%;margin-top:6px;flex-shrink:0}
+.activity-body{flex:1}
+.activity-body .at{font-size:13px}.activity-body .at strong{font-weight:600}
+.activity-body .atm{font-size:12px;color:var(--text-muted);margin-top:2px}
+
+.inline-table{width:100%;border-collapse:collapse;font-size:13px}
+.inline-table th{background:var(--bg);padding:8px 10px;font-size:11px;font-weight:600;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.4px;border-bottom:1px solid var(--border);text-align:left}
+.inline-table td{padding:8px 10px;border-bottom:1px solid var(--border-light)}
+.inline-table tr:hover td{background:var(--border-light)}
+.inline-table .rn{width:30px;color:var(--text-muted);font-size:12px;text-align:center}
+.inline-table .rt{font-weight:600;text-align:right;font-family:'JetBrains Mono',monospace}
+.add-row{display:flex;align-items:center;gap:6px;padding:8px 12px;color:var(--primary);font-size:13px;font-weight:500;margin-top:4px}
+.add-row:hover{text-decoration:underline}
+
+.cost-breakdown{display:flex;height:12px;border-radius:6px;overflow:hidden;margin:12px 0}
+.cost-seg{transition:var(--transition)}.cost-seg:hover{opacity:.8}
+
+/* ── Modal ── */
+.modal-overlay{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(15,23,42,.5);z-index:1000;align-items:center;justify-content:center;backdrop-filter:blur(4px)}
+.modal-overlay.show{display:flex}
+.modal{background:var(--surface);border-radius:var(--radius);width:640px;max-height:80vh;overflow-y:auto;box-shadow:var(--shadow-lg)}
+.modal-header{display:flex;align-items:center;justify-content:space-between;padding:20px 24px;border-bottom:1px solid var(--border)}
+.modal-header h2{font-size:18px;font-weight:600}
+.modal-body{padding:24px}
+.modal-footer{padding:16px 24px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:8px}
+
+/* ── Timeline ── */
+.timeline{position:relative;padding-left:28px}
+.timeline::before{content:'';position:absolute;left:11px;top:0;bottom:0;width:2px;background:var(--border)}
+.timeline-item{position:relative;padding-bottom:24px}
+.timeline-item:last-child{padding-bottom:0}
+.timeline-dot{position:absolute;left:-28px;top:2px;width:22px;height:22px;border-radius:50%;background:var(--primary-light);border:3px solid var(--primary);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:var(--primary);z-index:1}
+.timeline-dot.done{background:var(--accent);border-color:var(--accent);color:#fff}
+.timeline-content{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px 16px}
+.timeline-content h4{font-size:14px;font-weight:600;margin-bottom:4px}
+.timeline-content p{font-size:13px;color:var(--text-secondary)}
+.timeline-meta{display:flex;gap:16px;margin-top:8px;font-size:12px;color:var(--text-muted)}
+.timeline-meta span{display:flex;align-items:center;gap:4px}
+
+/* ── Sub tab content ── */
+.sub-tab-content{display:none}.sub-tab-content.active{display:block}
+
+/* ── Progress bar ── */
+.progress-bar{height:8px;background:var(--border-light);border-radius:4px;overflow:hidden}
+.progress-fill{height:100%;border-radius:4px;transition:width .5s ease}
+
+/* ── Info rows ── */
+.info-row{display:flex;padding:10px 0;border-bottom:1px solid var(--border-light)}
+.info-row:last-child{border-bottom:none}
+.info-label{width:200px;font-size:13px;color:var(--text-secondary);font-weight:500;flex-shrink:0}
+.info-value{flex:1;font-size:13px;font-weight:500}
+
+.page{display:none}.page.active{display:block}
+
+/* ── Pagination ── */
+.pagination{padding:12px 16px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border);font-size:13px;color:var(--text-secondary)}
+.pagination .pg-btns{display:flex;gap:4px}
+
+/* ── Tags ── */
+.tag{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:6px;font-size:12px;font-weight:500;border:1px solid var(--border);background:var(--bg)}
+
+/* ── Scenario card ── */
+.scenario-card{border:2px solid var(--border);border-radius:var(--radius);padding:20px;transition:var(--transition);cursor:pointer}
+.scenario-card:hover,.scenario-card.selected{border-color:var(--primary);box-shadow:var(--shadow)}
+.scenario-card.selected{background:var(--primary-light)}
+</style>
+</head>
+<body>
+<div class="app-layout">
+
+<!-- ═══════ SIDEBAR ═══════ -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header"><div class="logo">N</div><span>NormCore</span></div>
+  <nav class="sidebar-nav">
+    <div class="nav-item active" onclick="showPage('dashboard')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span class="sidebar-label">Tổng quan</span></div>
+
+    <div class="module-header"><span>Định mức</span></div>
+    <div class="nav-item" onclick="showPage('normsheet')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8m8 4H8m2-8H8"/></svg><span class="sidebar-label">Phiếu ĐMKTKT</span><span class="badge">12</span></div>
+    <div class="nav-item" onclick="showPage('normdetail')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg><span class="sidebar-label">Lập phiếu mới</span></div>
+    <div class="nav-item" onclick="showPage('costing')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg><span class="sidebar-label">Mô phỏng giá thành</span></div>
+
+    <div class="module-header"><span>Quy trình</span></div>
+    <div class="nav-item" onclick="showPage('procedure')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg><span class="sidebar-label">Quy trình KT</span></div>
+    <div class="nav-item" onclick="showPage('procdetail')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span class="sidebar-label">Chi tiết quy trình</span></div>
+
+    <div class="module-header"><span>Danh mục</span></div>
+    <div class="nav-item" onclick="showPage('masterdata')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg><span class="sidebar-label">Dịch vụ kỹ thuật</span></div>
+    <div class="nav-item" onclick="showPage('svcdetail')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg><span class="sidebar-label">Chi tiết DVKT</span></div>
+    <div class="nav-item" onclick="showPage('staff')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg><span class="sidebar-label">Chức danh nhân sự</span></div>
+    <div class="nav-item" onclick="showPage('staffdetail')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="sidebar-label">Chi tiết chức danh</span></div>
+    <div class="nav-item" onclick="showPage('consumable')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg><span class="sidebar-label">Vật tư tiêu hao</span></div>
+    <div class="nav-item" onclick="showPage('reagent')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 2v8L7 14c-1.3 2-.1 5 3 5h4c3.1 0 4.3-3 3-5l-3-4V2"/><path d="M8.5 2h7"/></svg><span class="sidebar-label">Hóa chất/Sinh phẩm</span></div>
+    <div class="nav-item" onclick="showPage('equipment')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg><span class="sidebar-label">Thiết bị y tế</span></div>
+
+    <div class="module-header"><span>Khác</span></div>
+    <div class="nav-item" onclick="showPage('legal')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span class="sidebar-label">Văn bản pháp lý</span></div>
+    <div class="nav-item" onclick="showPage('report')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10M12 20V4M6 20v-6"/></svg><span class="sidebar-label">Báo cáo</span></div>
+    <div class="nav-item" onclick="showPage('settings')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span class="sidebar-label">Cài đặt</span></div>
+  </nav>
+  <div class="sidebar-footer"><div class="avatar">AD</div><span>Admin</span></div>
+</aside>
+
+<!-- ═══════ MAIN ═══════ -->
+<div class="main-content">
+  <div class="topbar">
+    <button class="toggle-btn" onclick="toggleSidebar()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+    <div class="breadcrumb"><span>NormCore</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg><span class="current" id="bc">Tổng quan</span></div>
+    <div class="search-box"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="text" placeholder="Tìm kiếm... (Ctrl+K)"></div>
+    <div class="topbar-actions"><button><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span class="notif-dot"></span></button><button><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></button></div>
+  </div>
+
+  <div class="page-content">
+
+<!-- ═══════ DASHBOARD ═══════ -->
+<div class="page active" id="page-dashboard">
+  <div class="page-header"><h1>Tổng quan</h1><div class="actions"><button class="btn btn-primary" onclick="showPage('normdetail')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Lập phiếu ĐMKTKT</button></div></div>
+
+  <div class="stat-grid">
+    <div class="stat-card"><div class="stat-icon blue"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></div><div class="stat-value">156</div><div class="stat-label">Phiếu ĐMKTKT</div><div class="stat-change up">+18 tháng này</div></div>
+    <div class="stat-card"><div class="stat-icon yellow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><div class="stat-value">8</div><div class="stat-label">Chờ phê duyệt</div><div class="stat-change down">cần xử lý</div></div>
+    <div class="stat-card"><div class="stat-icon green"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div><div class="stat-value">124</div><div class="stat-label">Đã phê duyệt</div><div class="stat-change up">79.5%</div></div>
+    <div class="stat-card"><div class="stat-icon purple"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div><div class="stat-value">42</div><div class="stat-label">Quy trình KT</div><div class="stat-change up">+5 mới</div></div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-bottom:24px;">
+    <div class="card">
+      <div class="card-header"><h3>Cơ cấu giá thành trung bình</h3><button class="card-action" onclick="showPage('report')">Xem chi tiết</button></div>
+      <div class="chart-bars" style="height:180px">
+        <div class="chart-bar-wrapper"><div class="chart-bar-value">35%</div><div class="chart-bar" style="height:63%;background:var(--primary)"></div><div class="chart-bar-label">Nhân<br>công</div></div>
+        <div class="chart-bar-wrapper"><div class="chart-bar-value">28%</div><div class="chart-bar" style="height:50%;background:var(--accent)"></div><div class="chart-bar-label">Hóa<br>chất</div></div>
+        <div class="chart-bar-wrapper"><div class="chart-bar-value">18%</div><div class="chart-bar" style="height:32%;background:var(--warning)"></div><div class="chart-bar-label">Vật tư<br>TH</div></div>
+        <div class="chart-bar-wrapper"><div class="chart-bar-value">12%</div><div class="chart-bar" style="height:22%;background:var(--purple)"></div><div class="chart-bar-label">Thiết<br>bị</div></div>
+        <div class="chart-bar-wrapper"><div class="chart-bar-value">7%</div><div class="chart-bar" style="height:13%;background:var(--orange)"></div><div class="chart-bar-label">Quản<br>lý</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header"><h3>Lãi / Lỗ vs BHYT</h3></div>
+      <div class="donut-chart" style="background:conic-gradient(var(--accent) 0% 62%,var(--danger) 62% 78%,var(--warning) 78% 100%)"><div class="donut-center"><div class="dv">62%</div><div class="dl">Có lãi</div></div></div>
+      <div class="legend" style="padding:0 12px"><div class="legend-item"><div class="legend-dot" style="background:var(--accent)"></div>Lãi — 97 DVKT</div><div class="legend-item"><div class="legend-dot" style="background:var(--danger)"></div>Lỗ — 25 DVKT</div><div class="legend-item"><div class="legend-dot" style="background:var(--warning)"></div>Hòa vốn — 34 DVKT</div></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:24px"><div class="card-header"><h3>Thao tác nhanh</h3></div>
+    <div class="quick-actions">
+      <button class="quick-action" onclick="showPage('normdetail')"><div class="qa-icon" style="background:var(--primary-light);color:var(--primary)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div><div class="qa-label">Lập phiếu ĐMKTKT</div></button>
+      <button class="quick-action" onclick="showPage('procdetail')"><div class="qa-icon" style="background:var(--accent-light);color:var(--accent)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div><div class="qa-label">Nhập quy trình</div></button>
+      <button class="quick-action" onclick="showPage('costing')"><div class="qa-icon" style="background:var(--warning-light);color:var(--warning)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><div class="qa-label">Mô phỏng giá</div></button>
+      <button class="quick-action" onclick="showPage('report')"><div class="qa-icon" style="background:var(--purple-light);color:var(--purple)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10M12 20V4M6 20v-6"/></svg></div><div class="qa-label">Xuất báo cáo</div></button>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+    <div class="card"><div class="card-header"><h3>Hoạt động gần đây</h3></div>
+      <div class="activity-item"><div class="activity-dot" style="background:var(--accent)"></div><div class="activity-body"><div class="at"><strong>BS. Nguyễn Văn A</strong> phê duyệt ĐMKTKT-2026-0145</div><div class="atm">10 phút trước</div></div></div>
+      <div class="activity-item"><div class="activity-dot" style="background:var(--primary)"></div><div class="activity-body"><div class="at"><strong>KTV. Trần Thị B</strong> tạo phiếu ĐMKTKT-2026-0156 — XN Glucose</div><div class="atm">35 phút trước</div></div></div>
+      <div class="activity-item"><div class="activity-dot" style="background:var(--warning)"></div><div class="activity-body"><div class="at"><strong>Hệ thống</strong> cảnh báo giá hóa chất CK-MB +8.2%</div><div class="atm">1 giờ trước</div></div></div>
+      <div class="activity-item"><div class="activity-dot" style="background:var(--purple)"></div><div class="activity-body"><div class="at"><strong>DS. Lê Văn C</strong> cập nhật PROC-0038</div><div class="atm">2 giờ trước</div></div></div>
+    </div>
+    <div class="card"><div class="card-header"><h3>Chờ phê duyệt</h3><button class="card-action" onclick="showPage('normsheet')">Xem tất cả</button></div>
+      <div class="activity-item" style="cursor:pointer" onclick="showPage('normdetail')"><div class="activity-dot" style="background:var(--warning)"></div><div class="activity-body"><div class="at" style="display:flex;justify-content:space-between"><span><strong>ĐMKTKT-2026-0156</strong> — XN Glucose</span><span class="status pending">Chờ duyệt</span></div><div class="atm">KTV. Trần Thị B • 35 phút</div></div></div>
+      <div class="activity-item" style="cursor:pointer"><div class="activity-dot" style="background:var(--warning)"></div><div class="activity-body"><div class="at" style="display:flex;justify-content:space-between"><span><strong>ĐMKTKT-2026-0155</strong> — SA ổ bụng</span><span class="status pending">Chờ duyệt</span></div><div class="atm">BS. Phạm D • 1 giờ</div></div></div>
+      <div class="activity-item" style="cursor:pointer"><div class="activity-dot" style="background:var(--warning)"></div><div class="activity-body"><div class="at" style="display:flex;justify-content:space-between"><span><strong>ĐMKTKT-2026-0153</strong> — CT ngực</span><span class="status pending">Chờ duyệt</span></div><div class="atm">BS. Hoàng E • 3 giờ</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ NORM SHEET LIST ═══════ -->
+<div class="page" id="page-normsheet">
+  <div class="page-header"><h1>Phiếu ĐMKTKT</h1><div class="actions"><button class="btn btn-outline"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Xuất Excel</button><button class="btn btn-primary" onclick="showPage('normdetail')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Lập phiếu mới</button></div></div>
+  <div class="filter-bar"><button class="filter-chip active">Tất cả (156)</button><button class="filter-chip">Nháp (24)</button><button class="filter-chip">Chờ duyệt (8)</button><button class="filter-chip">Đã duyệt (124)</button><div style="margin-left:auto"><select class="form-control" style="width:auto;padding:6px 12px;font-size:13px"><option>Nhóm: Tất cả</option><option>Xét nghiệm</option><option>CĐHA</option><option>TDCN</option><option>Thủ thuật</option><option>Phẫu thuật</option></select></div></div>
+  <div class="card" style="padding:0;overflow:hidden">
+    <table class="data-table"><thead><tr><th style="width:40px"><input type="checkbox"></th><th>Mã phiếu</th><th>Dịch vụ kỹ thuật</th><th>Nhóm</th><th>Giá thành</th><th>Giá BHYT</th><th>Chênh lệch</th><th>Trạng thái</th><th>Ngày lập</th></tr></thead>
+    <tbody>
+      <tr onclick="showPage('normdetail')" style="cursor:pointer"><td><input type="checkbox"></td><td class="code">ĐMKTKT-2026-0156</td><td><strong>XN Glucose máu</strong></td><td>Xét nghiệm</td><td class="amount">45,200</td><td class="amount">52,000</td><td class="amount" style="color:var(--accent)">+6,800</td><td><span class="status pending">Chờ duyệt</span></td><td>11/05/2026</td></tr>
+      <tr style="cursor:pointer"><td><input type="checkbox"></td><td class="code">ĐMKTKT-2026-0155</td><td><strong>SA ổ bụng tổng quát</strong></td><td>CĐHA</td><td class="amount">128,500</td><td class="amount">120,000</td><td class="amount" style="color:var(--danger)">-8,500</td><td><span class="status pending">Chờ duyệt</span></td><td>10/05/2026</td></tr>
+      <tr style="cursor:pointer"><td><input type="checkbox"></td><td class="code">ĐMKTKT-2026-0154</td><td><strong>XN HbA1c</strong></td><td>Xét nghiệm</td><td class="amount">78,400</td><td class="amount">85,000</td><td class="amount" style="color:var(--accent)">+6,600</td><td><span class="status approved">Đã duyệt</span></td><td>09/05/2026</td></tr>
+      <tr style="cursor:pointer"><td><input type="checkbox"></td><td class="code">ĐMKTKT-2026-0153</td><td><strong>CT Scanner ngực có cản quang</strong></td><td>CĐHA</td><td class="amount">1,250,000</td><td class="amount">1,180,000</td><td class="amount" style="color:var(--danger)">-70,000</td><td><span class="status pending">Chờ duyệt</span></td><td>08/05/2026</td></tr>
+      <tr style="cursor:pointer"><td><input type="checkbox"></td><td class="code">ĐMKTKT-2026-0152</td><td><strong>Điện tâm đồ 12 CĐ</strong></td><td>TDCN</td><td class="amount">65,800</td><td class="amount">68,000</td><td class="amount" style="color:var(--accent)">+2,200</td><td><span class="status approved">Đã duyệt</span></td><td>07/05/2026</td></tr>
+      <tr style="cursor:pointer"><td><input type="checkbox"></td><td class="code">ĐMKTKT-2026-0151</td><td><strong>XN CBC (Công thức máu)</strong></td><td>Xét nghiệm</td><td class="amount">35,600</td><td class="amount">38,000</td><td class="amount" style="color:var(--accent)">+2,400</td><td><span class="status approved">Đã duyệt</span></td><td>06/05/2026</td></tr>
+      <tr style="cursor:pointer"><td><input type="checkbox"></td><td class="code">ĐMKTKT-2026-0150</td><td><strong>Nội soi dạ dày chẩn đoán</strong></td><td>Nội soi</td><td class="amount">385,000</td><td class="amount">350,000</td><td class="amount" style="color:var(--danger)">-35,000</td><td><span class="status draft">Nháp</span></td><td>05/05/2026</td></tr>
+    </tbody></table>
+    <div class="pagination"><span>Hiển thị 1-7 / 156</span><div class="pg-btns"><button class="btn btn-sm btn-outline" disabled>&laquo;</button><button class="btn btn-sm btn-primary">1</button><button class="btn btn-sm btn-outline">2</button><button class="btn btn-sm btn-outline">3</button><button class="btn btn-sm btn-outline">...</button><button class="btn btn-sm btn-outline">23</button><button class="btn btn-sm btn-outline">&raquo;</button></div></div>
+  </div>
+</div>
+
+<!-- ═══════ NORM DETAIL ═══════ -->
+<div class="page" id="page-normdetail">
+  <div class="page-header"><div><h1 style="display:flex;align-items:center;gap:12px">ĐMKTKT-2026-0156 <span class="status pending" style="font-size:13px">Chờ duyệt</span></h1><div style="font-size:13px;color:var(--text-secondary);margin-top:4px">XN Glucose máu • v1.0 • Khoa Xét nghiệm</div></div>
+  <div class="actions"><button class="btn btn-outline">Sửa</button><button class="btn btn-outline">In</button><button class="btn btn-success">Phê duyệt</button><button class="btn btn-danger btn-sm" style="padding:8px 12px">Từ chối</button></div></div>
+
+  <div class="workflow-steps"><div class="workflow-step done"><span class="step-num">1</span>Nháp</div><div class="workflow-arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></div><div class="workflow-step done"><span class="step-num">2</span>Gửi duyệt</div><div class="workflow-arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></div><div class="workflow-step active"><span class="step-num">3</span>Chờ phê duyệt</div><div class="workflow-arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></div><div class="workflow-step"><span class="step-num">4</span>Đã duyệt</div></div>
+
+  <div class="summary-bar">
+    <div class="summary-item"><div class="s-label">Nhân công</div><div class="s-value">15,800</div></div><div class="summary-divider"></div>
+    <div class="summary-item"><div class="s-label">VTTH</div><div class="s-value">8,200</div></div><div class="summary-divider"></div>
+    <div class="summary-item"><div class="s-label">Hóa chất</div><div class="s-value">12,500</div></div><div class="summary-divider"></div>
+    <div class="summary-item"><div class="s-label">Thiết bị</div><div class="s-value">5,400</div></div><div class="summary-divider"></div>
+    <div class="summary-item"><div class="s-label">Quản lý</div><div class="s-value">3,300</div></div><div class="summary-divider"></div>
+    <div class="summary-item"><div class="s-label">Giá thành</div><div class="s-value hl">45,200</div></div><div class="summary-divider"></div>
+    <div class="summary-item"><div class="s-label">BHYT</div><div class="s-value">52,000</div></div><div class="summary-divider"></div>
+    <div class="summary-item"><div class="s-label">Lãi/Lỗ</div><div class="s-value hl">+6,800</div></div>
+  </div>
+  <div class="cost-breakdown"><div class="cost-seg" style="flex:35;background:var(--primary)" title="Nhân công 35%"></div><div class="cost-seg" style="flex:18;background:var(--warning)" title="VTTH 18%"></div><div class="cost-seg" style="flex:28;background:var(--accent)" title="Hóa chất 28%"></div><div class="cost-seg" style="flex:12;background:var(--purple)" title="Thiết bị 12%"></div><div class="cost-seg" style="flex:7;background:var(--orange)" title="Quản lý 7%"></div></div>
+  <div style="display:flex;gap:16px;margin-bottom:20px;font-size:12px"><div class="legend-item"><div class="legend-dot" style="background:var(--primary)"></div>Nhân công 35%</div><div class="legend-item"><div class="legend-dot" style="background:var(--warning)"></div>VTTH 18%</div><div class="legend-item"><div class="legend-dot" style="background:var(--accent)"></div>Hóa chất 28%</div><div class="legend-item"><div class="legend-dot" style="background:var(--purple)"></div>Thiết bị 12%</div><div class="legend-item"><div class="legend-dot" style="background:var(--orange)"></div>Quản lý 7%</div></div>
+
+  <div class="form-section"><div class="form-section-header"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>Thông tin chung</div>
+    <div class="form-section-body"><div class="form-row"><div class="form-group"><label>Dịch vụ kỹ thuật <span class="req">*</span></label><input class="form-control" value="XN-GLU — XN Glucose máu" readonly></div><div class="form-group"><label>Quy trình kỹ thuật</label><input class="form-control" value="PROC-0012 — QT xét nghiệm sinh hóa máu" readonly></div></div>
+    <div class="form-row three"><div class="form-group"><label>Nhóm DVKT</label><input class="form-control ro" value="Xét nghiệm" readonly></div><div class="form-group"><label>Phiên bản <span class="req">*</span></label><input class="form-control" value="v1.0"></div><div class="form-group"><label>Hệ số phức tạp</label><input class="form-control" type="number" value="1.0" step="0.1"></div></div>
+    <div class="form-row three"><div class="form-group"><label>Khoa/Phòng</label><input class="form-control" value="Khoa Xét nghiệm"></div><div class="form-group"><label>Người lập</label><input class="form-control ro" value="KTV. Trần Thị B" readonly></div><div class="form-group"><label>Ngày lập <span class="req">*</span></label><input class="form-control" type="date" value="2026-05-11"></div></div></div>
+  </div>
+
+  <div class="form-section"><div class="form-section-header"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>Định mức nhân công<span style="margin-left:auto;font-size:14px;font-weight:700;color:var(--primary)">15,800 VNĐ</span></div>
+    <div class="form-section-body" style="padding:0"><table class="inline-table"><thead><tr><th class="rn">#</th><th>Chức danh</th><th>Tên</th><th>Số người</th><th>TG (phút)</th><th>CP/phút</th><th style="text-align:right">Thành tiền</th></tr></thead><tbody>
+      <tr><td class="rn">1</td><td class="code">BS-CKI</td><td>Bác sĩ CK I</td><td>1</td><td>5</td><td class="amount">1,200</td><td class="rt">6,000</td></tr>
+      <tr><td class="rn">2</td><td class="code">KTV-XN</td><td>Kỹ thuật viên XN</td><td>1</td><td>10</td><td class="amount">680</td><td class="rt">6,800</td></tr>
+      <tr><td class="rn">3</td><td class="code">HL-01</td><td>Hộ lý</td><td>1</td><td>5</td><td class="amount">600</td><td class="rt">3,000</td></tr>
+    </tbody></table><div style="padding:8px 12px"><button class="add-row"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Thêm dòng</button></div></div>
+  </div>
+
+  <div class="form-section"><div class="form-section-header"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>Định mức VTTH<span style="margin-left:auto;font-size:14px;font-weight:700;color:var(--warning)">8,200 VNĐ</span></div>
+    <div class="form-section-body" style="padding:0"><table class="inline-table"><thead><tr><th class="rn">#</th><th>Vật tư</th><th>Tên</th><th>SL</th><th>ĐVT</th><th>Đơn giá</th><th style="text-align:right">Thành tiền</th></tr></thead><tbody>
+      <tr><td class="rn">1</td><td class="code">VT-OTT</td><td>Ống nghiệm tím EDTA 3ml</td><td>1</td><td>cái</td><td class="amount">3,500</td><td class="rt">3,500</td></tr>
+      <tr><td class="rn">2</td><td class="code">VT-KTL</td><td>Kim lấy máu 21G</td><td>1</td><td>cái</td><td class="amount">2,200</td><td class="rt">2,200</td></tr>
+      <tr><td class="rn">3</td><td class="code">VT-BON</td><td>Bông cồn</td><td>2</td><td>miếng</td><td class="amount">500</td><td class="rt">1,000</td></tr>
+      <tr><td class="rn">4</td><td class="code">VT-GTV</td><td>Găng tay y tế</td><td>1</td><td>đôi</td><td class="amount">1,500</td><td class="rt">1,500</td></tr>
+    </tbody></table><div style="padding:8px 12px"><button class="add-row"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Thêm dòng</button></div></div>
+  </div>
+
+  <div class="form-section"><div class="form-section-header"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 2v8L7 14c-1.3 2-.1 5 3 5h4c3.1 0 4.3-3 3-5l-3-4V2"/><path d="M8.5 2h7"/></svg>Định mức hóa chất / sinh phẩm<span style="margin-left:auto;font-size:14px;font-weight:700;color:var(--accent)">12,500 VNĐ</span></div>
+    <div class="form-section-body" style="padding:0"><table class="inline-table"><thead><tr><th class="rn">#</th><th>Hóa chất</th><th>Tên</th><th>SL</th><th>ĐVT</th><th>Đơn giá</th><th>Hao hụt</th><th style="text-align:right">Thành tiền</th></tr></thead><tbody>
+      <tr><td class="rn">1</td><td class="code">HC-GLU</td><td>Glucose GOD-PAP Roche</td><td>1</td><td>test</td><td class="amount">11,200</td><td>5%</td><td class="rt">11,760</td></tr>
+      <tr><td class="rn">2</td><td class="code">HC-CAL</td><td>Calibrator Precinorm U</td><td>0.05</td><td>ml</td><td class="amount">14,800</td><td>3%</td><td class="rt">740</td></tr>
+    </tbody></table><div style="padding:8px 12px"><button class="add-row"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Thêm dòng</button></div></div>
+  </div>
+
+  <div class="form-section"><div class="form-section-header"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>Định mức thiết bị<span style="margin-left:auto;font-size:14px;font-weight:700;color:var(--purple)">5,400 VNĐ</span></div>
+    <div class="form-section-body" style="padding:0"><table class="inline-table"><thead><tr><th class="rn">#</th><th>Thiết bị</th><th>Tên</th><th>TG (phút)</th><th>KH/phút</th><th>BT/phút</th><th style="text-align:right">Thành tiền</th></tr></thead><tbody>
+      <tr><td class="rn">1</td><td class="code">TB-C501</td><td>Cobas c501 — Roche</td><td>3</td><td class="amount">1,200</td><td class="amount">600</td><td class="rt">5,400</td></tr>
+    </tbody></table><div style="padding:8px 12px"><button class="add-row"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Thêm dòng</button></div></div>
+  </div>
+
+  <div class="form-section"><div class="form-section-header"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>Chi phí quản lý<span style="margin-left:auto;font-size:14px;font-weight:700;color:var(--orange)">3,300 VNĐ</span></div>
+    <div class="form-section-body"><div class="form-row three"><div class="form-group"><label>Phương pháp</label><select class="form-control"><option selected>Theo tỷ lệ %</option><option>Mức cố định</option><option>Chi tiết</option></select></div><div class="form-group"><label>Tỷ lệ (%)</label><input class="form-control" type="number" value="8" step="0.5"></div><div class="form-group"><label>Tổng CP quản lý</label><input class="form-control ro" value="3,300" readonly></div></div></div>
+  </div>
+
+  <div class="form-section"><div class="form-section-header"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>VB pháp lý & Ghi chú</div>
+    <div class="form-section-body">
+      <div class="form-group" style="margin-bottom:12px"><label>Văn bản tham chiếu</label><div style="display:flex;gap:8px;margin-top:4px"><span class="tag"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>TT 21/2024/TT-BYT</span><span class="tag"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>TT 37/2018/TT-BYT</span></div></div>
+      <div class="form-group"><label>Ghi chú</label><textarea class="form-control" rows="3" placeholder="Ghi chú thêm..."></textarea></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ COSTING SIMULATION ═══════ -->
+<div class="page" id="page-costing">
+  <div class="page-header"><h1>Mô phỏng giá thành</h1></div>
+  <p style="color:var(--text-secondary);margin-bottom:20px">Thay đổi tham số để xem giá thành dịch vụ biến động như thế nào.</p>
+
+  <div style="display:grid;grid-template-columns:1fr 2fr;gap:24px">
+    <div>
+      <div class="card" style="margin-bottom:16px"><div class="card-header"><h3>Tham số mô phỏng</h3></div>
+        <div class="form-group" style="margin-bottom:12px"><label>Dịch vụ kỹ thuật</label><select class="form-control"><option>XN Glucose máu</option><option>XN HbA1c</option><option>SA ổ bụng tổng quát</option><option>CT Scanner ngực</option></select></div>
+        <div class="form-group" style="margin-bottom:12px"><label>Lương cơ sở (VNĐ)</label><input class="form-control" type="text" value="2,340,000"></div>
+        <div class="form-group" style="margin-bottom:12px"><label>Tăng giá hóa chất (%)</label><input class="form-control" type="number" value="0" step="1"></div>
+        <div class="form-group" style="margin-bottom:12px"><label>Tăng giá vật tư (%)</label><input class="form-control" type="number" value="0" step="1"></div>
+        <div class="form-group" style="margin-bottom:12px"><label>Hệ số phức tạp</label><input class="form-control" type="number" value="1.0" step="0.1"></div>
+        <div class="form-group" style="margin-bottom:12px"><label>Tỷ lệ CP quản lý (%)</label><input class="form-control" type="number" value="8"></div>
+        <button class="btn btn-primary" style="width:100%">Tính lại giá thành</button>
+      </div>
+
+      <div class="card"><div class="card-header"><h3>Kịch bản lưu</h3></div>
+        <div class="scenario-card selected" style="margin-bottom:8px"><div style="font-weight:600;font-size:13px">Kịch bản gốc</div><div style="font-size:12px;color:var(--text-secondary)">Giá thành: 45,200 VNĐ</div></div>
+        <div class="scenario-card" style="margin-bottom:8px"><div style="font-weight:600;font-size:13px">Tăng lương CS 10%</div><div style="font-size:12px;color:var(--text-secondary)">Giá thành: 46,780 VNĐ (+3.5%)</div></div>
+        <div class="scenario-card"><div style="font-weight:600;font-size:13px">Tăng HC +15%</div><div style="font-size:12px;color:var(--text-secondary)">Giá thành: 47,075 VNĐ (+4.1%)</div></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="summary-bar" style="margin-bottom:16px">
+        <div class="summary-item"><div class="s-label">Giá thành hiện tại</div><div class="s-value hl">45,200</div></div><div class="summary-divider"></div>
+        <div class="summary-item"><div class="s-label">Giá BHYT</div><div class="s-value">52,000</div></div><div class="summary-divider"></div>
+        <div class="summary-item"><div class="s-label">Chênh lệch</div><div class="s-value hl">+6,800</div></div><div class="summary-divider"></div>
+        <div class="summary-item"><div class="s-label">Biên lợi nhuận</div><div class="s-value hl">+15.1%</div></div>
+      </div>
+
+      <div class="card" style="margin-bottom:16px"><div class="card-header"><h3>So sánh cơ cấu chi phí</h3></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px">
+          <div><div style="font-size:13px;font-weight:600;margin-bottom:8px;text-align:center">Hiện tại</div>
+            <div class="chart-bars" style="height:140px">
+              <div class="chart-bar-wrapper"><div class="chart-bar-value">15.8K</div><div class="chart-bar" style="height:70%;background:var(--primary)"></div><div class="chart-bar-label">NC</div></div>
+              <div class="chart-bar-wrapper"><div class="chart-bar-value">8.2K</div><div class="chart-bar" style="height:36%;background:var(--warning)"></div><div class="chart-bar-label">VT</div></div>
+              <div class="chart-bar-wrapper"><div class="chart-bar-value">12.5K</div><div class="chart-bar" style="height:56%;background:var(--accent)"></div><div class="chart-bar-label">HC</div></div>
+              <div class="chart-bar-wrapper"><div class="chart-bar-value">5.4K</div><div class="chart-bar" style="height:24%;background:var(--purple)"></div><div class="chart-bar-label">TB</div></div>
+              <div class="chart-bar-wrapper"><div class="chart-bar-value">3.3K</div><div class="chart-bar" style="height:15%;background:var(--orange)"></div><div class="chart-bar-label">QL</div></div>
+            </div>
+          </div>
+          <div><div style="font-size:13px;font-weight:600;margin-bottom:8px;text-align:center">Mô phỏng (+10% lương)</div>
+            <div class="chart-bars" style="height:140px">
+              <div class="chart-bar-wrapper"><div class="chart-bar-value">17.4K</div><div class="chart-bar" style="height:77%;background:var(--primary)"></div><div class="chart-bar-label">NC</div></div>
+              <div class="chart-bar-wrapper"><div class="chart-bar-value">8.2K</div><div class="chart-bar" style="height:36%;background:var(--warning)"></div><div class="chart-bar-label">VT</div></div>
+              <div class="chart-bar-wrapper"><div class="chart-bar-value">12.5K</div><div class="chart-bar" style="height:56%;background:var(--accent)"></div><div class="chart-bar-label">HC</div></div>
+              <div class="chart-bar-wrapper"><div class="chart-bar-value">5.4K</div><div class="chart-bar" style="height:24%;background:var(--purple)"></div><div class="chart-bar-label">TB</div></div>
+              <div class="chart-bar-wrapper"><div class="chart-bar-value">3.5K</div><div class="chart-bar" style="height:16%;background:var(--orange)"></div><div class="chart-bar-label">QL</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card"><div class="card-header"><h3>Phân tích độ nhạy — Ngưỡng hòa vốn</h3></div>
+        <div class="info-row"><div class="info-label">Giá BHYT tham chiếu</div><div class="info-value" style="font-family:monospace">52,000 VNĐ</div></div>
+        <div class="info-row"><div class="info-label">Tăng lương CS tối đa</div><div class="info-value" style="font-family:monospace;color:var(--accent)">+43% (trước khi lỗ)</div></div>
+        <div class="info-row"><div class="info-label">Tăng giá hóa chất tối đa</div><div class="info-value" style="font-family:monospace;color:var(--accent)">+54% (trước khi lỗ)</div></div>
+        <div class="info-row"><div class="info-label">Tăng giá VT tối đa</div><div class="info-value" style="font-family:monospace;color:var(--accent)">+83% (trước khi lỗ)</div></div>
+        <div class="info-row"><div class="info-label">Tăng đồng thời (tất cả +10%)</div><div class="info-value" style="font-family:monospace;color:var(--warning)">Giá thành: 49,720 → còn lãi 2,280</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ PROCEDURE LIST ═══════ -->
+<div class="page" id="page-procedure">
+  <div class="page-header"><h1>Quy trình kỹ thuật</h1><div class="actions"><button class="btn btn-outline">Nhập từ file</button><button class="btn btn-primary" onclick="showPage('procdetail')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Thêm quy trình</button></div></div>
+  <div class="filter-bar"><button class="filter-chip active">Tất cả (42)</button><button class="filter-chip">Đã duyệt (35)</button><button class="filter-chip">Nháp (5)</button><button class="filter-chip">Đã gửi (2)</button></div>
+  <div class="card" style="padding:0;overflow:hidden">
+    <table class="data-table"><thead><tr><th>Mã QT</th><th>Tên quy trình</th><th>Dịch vụ KT</th><th>Khoa</th><th>Số bước</th><th>TG (phút)</th><th>Phiên bản</th><th>Trạng thái</th></tr></thead><tbody>
+      <tr onclick="showPage('procdetail')" style="cursor:pointer"><td class="code">PROC-0012</td><td><strong>QT xét nghiệm sinh hóa máu</strong></td><td>XN Glucose</td><td>Khoa XN</td><td>8</td><td>15</td><td>v1.0</td><td><span class="status submitted">Đã gửi</span></td></tr>
+      <tr style="cursor:pointer"><td class="code">PROC-0038</td><td><strong>QT siêu âm ổ bụng tổng quát</strong></td><td>SA ổ bụng</td><td>Khoa CĐHA</td><td>12</td><td>25</td><td>v2.0</td><td><span class="status approved">Đã duyệt</span></td></tr>
+      <tr style="cursor:pointer"><td class="code">PROC-0041</td><td><strong>QT chụp CT ngực có cản quang</strong></td><td>CT Scanner ngực</td><td>Khoa CĐHA</td><td>15</td><td>35</td><td>v1.0</td><td><span class="status draft">Nháp</span></td></tr>
+      <tr style="cursor:pointer"><td class="code">PROC-0025</td><td><strong>QT đo điện tâm đồ 12 CĐ</strong></td><td>ECG 12 CĐ</td><td>Khoa TDCN</td><td>6</td><td>12</td><td>v1.2</td><td><span class="status approved">Đã duyệt</span></td></tr>
+      <tr style="cursor:pointer"><td class="code">PROC-0033</td><td><strong>QT xét nghiệm huyết học tự động</strong></td><td>XN CBC</td><td>Khoa XN</td><td>7</td><td>12</td><td>v1.0</td><td><span class="status approved">Đã duyệt</span></td></tr>
+      <tr style="cursor:pointer"><td class="code">PROC-0045</td><td><strong>QT nội soi dạ dày chẩn đoán</strong></td><td>Nội soi DD</td><td>Khoa NS</td><td>10</td><td>20</td><td>v1.0</td><td><span class="status draft">Nháp</span></td></tr>
+    </tbody></table>
+    <div class="pagination"><span>Hiển thị 1-6 / 42</span><div class="pg-btns"><button class="btn btn-sm btn-primary">1</button><button class="btn btn-sm btn-outline">2</button><button class="btn btn-sm btn-outline">...</button><button class="btn btn-sm btn-outline">7</button></div></div>
+  </div>
+</div>
+
+<!-- ═══════ PROCEDURE DETAIL ═══════ -->
+<div class="page" id="page-procdetail">
+  <div class="page-header"><div><h1>PROC-0012 — QT xét nghiệm sinh hóa máu</h1><div style="font-size:13px;color:var(--text-secondary);margin-top:4px">Dịch vụ: XN Glucose • 8 bước • Tổng: 15 phút • v1.0</div></div>
+  <div class="actions"><button class="btn btn-outline">Sửa</button><button class="btn btn-primary">Tạo ĐMKTKT từ QT này</button></div></div>
+
+  <div style="display:grid;grid-template-columns:2fr 1fr;gap:24px">
+    <div>
+      <div class="card" style="margin-bottom:16px"><div class="card-header"><h3>Các bước thực hiện</h3></div>
+        <div class="timeline">
+          <div class="timeline-item"><div class="timeline-dot done">1</div><div class="timeline-content"><h4>Tiếp nhận bệnh nhân & kiểm tra chỉ định</h4><p>Kiểm tra thông tin, giấy chỉ định, đối chiếu họ tên, mã BN</p><div class="timeline-meta"><span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>2 phút</span><span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Điều dưỡng</span></div></div></div>
+          <div class="timeline-item"><div class="timeline-dot done">2</div><div class="timeline-content"><h4>Chuẩn bị dụng cụ lấy mẫu</h4><p>Ống nghiệm EDTA, kim lấy máu 21G, bông cồn, găng tay, garô</p><div class="timeline-meta"><span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>1 phút</span><span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>KTV xét nghiệm</span></div></div></div>
+          <div class="timeline-item"><div class="timeline-dot done">3</div><div class="timeline-content"><h4>Lấy mẫu máu tĩnh mạch</h4><p>Sát khuẩn, đặt garô, lấy 3ml máu tĩnh mạch khuỷu tay, trộn nhẹ ống</p><div class="timeline-meta"><span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>3 phút</span><span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>KTV xét nghiệm</span></div></div></div>
+          <div class="timeline-item"><div class="timeline-dot done">4</div><div class="timeline-content"><h4>Quay ly tâm</h4><p>Ly tâm 3000 rpm x 5 phút, tách huyết thanh</p><div class="timeline-meta"><span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>5 phút</span><span>Song song</span></div></div></div>
+          <div class="timeline-item"><div class="timeline-dot done">5</div><div class="timeline-content"><h4>Nạp mẫu vào hệ thống</h4><p>Đưa mẫu vào rack, nạp vào máy Cobas c501</p><div class="timeline-meta"><span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>1 phút</span><span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>KTV xét nghiệm</span></div></div></div>
+          <div class="timeline-item"><div class="timeline-dot done">6</div><div class="timeline-content"><h4>Phân tích trên máy sinh hóa</h4><p>Cobas c501 phân tích Glucose bằng phương pháp GOD-PAP</p><div class="timeline-meta"><span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>3 phút</span><span>Tự động</span></div></div></div>
+          <div class="timeline-item"><div class="timeline-dot done">7</div><div class="timeline-content"><h4>Kiểm tra & xác nhận kết quả</h4><p>KTV kiểm tra kết quả, đối chiếu QC, xác nhận trên LIS</p><div class="timeline-meta"><span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>2 phút</span><span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>KTV + BS</span></div></div></div>
+          <div class="timeline-item"><div class="timeline-dot done">8</div><div class="timeline-content"><h4>Duyệt và trả kết quả</h4><p>BS đọc kết quả, duyệt trên LIS, trả kết quả cho khoa lâm sàng</p><div class="timeline-meta"><span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>3 phút</span><span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Bác sĩ CK I</span></div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="card" style="margin-bottom:16px"><div class="card-header"><h3>Tổng hợp nguồn lực</h3></div>
+        <div style="font-weight:600;font-size:13px;margin-bottom:8px">Nhân sự tham gia</div>
+        <div class="info-row"><div class="info-label">Bác sĩ CK I</div><div class="info-value">1 người • 5 phút</div></div>
+        <div class="info-row"><div class="info-label">KTV Xét nghiệm</div><div class="info-value">1 người • 10 phút</div></div>
+        <div class="info-row"><div class="info-label">Điều dưỡng</div><div class="info-value">1 người • 2 phút</div></div>
+        <div style="font-weight:600;font-size:13px;margin:16px 0 8px">Thiết bị sử dụng</div>
+        <div class="info-row"><div class="info-label">Cobas c501</div><div class="info-value">3 phút</div></div>
+        <div class="info-row"><div class="info-label">Máy ly tâm</div><div class="info-value">5 phút</div></div>
+        <div style="font-weight:600;font-size:13px;margin:16px 0 8px">Vật tư / Hóa chất</div>
+        <div class="info-row"><div class="info-label">Ống nghiệm EDTA</div><div class="info-value">1 cái</div></div>
+        <div class="info-row"><div class="info-label">Kim lấy máu 21G</div><div class="info-value">1 cái</div></div>
+        <div class="info-row"><div class="info-label">Glucose GOD-PAP</div><div class="info-value">1 test</div></div>
+      </div>
+      <div class="card"><div class="card-header"><h3>VB pháp lý</h3></div>
+        <div class="tag" style="margin-bottom:6px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>TT 21/2024/TT-BYT</div>
+        <p style="font-size:12px;color:var(--text-muted);margin-top:8px">Quy trình được xây dựng theo hướng dẫn của Thông tư 21/2024.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ MEDICAL SERVICE LIST ═══════ -->
+<div class="page" id="page-masterdata">
+  <div class="page-header"><h1>Dịch vụ kỹ thuật</h1><div class="actions"><button class="btn btn-outline">Nhập Excel</button><button class="btn btn-primary" onclick="showPage('svcdetail')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Thêm DVKT</button></div></div>
+  <div class="stat-grid" style="grid-template-columns:repeat(5,1fr)"><div class="stat-card"><div class="stat-value" style="font-size:22px">248</div><div class="stat-label">Tổng DVKT</div></div><div class="stat-card"><div class="stat-value" style="font-size:22px">89</div><div class="stat-label">Xét nghiệm</div></div><div class="stat-card"><div class="stat-value" style="font-size:22px">45</div><div class="stat-label">CĐHA</div></div><div class="stat-card"><div class="stat-value" style="font-size:22px">38</div><div class="stat-label">TDCN</div></div><div class="stat-card"><div class="stat-value" style="font-size:22px">76</div><div class="stat-label">Khác</div></div></div>
+  <div class="filter-bar"><button class="filter-chip active">Tất cả</button><button class="filter-chip">Xét nghiệm</button><button class="filter-chip">CĐHA</button><button class="filter-chip">TDCN</button><button class="filter-chip">Thủ thuật</button><button class="filter-chip">Phẫu thuật</button></div>
+  <div class="card" style="padding:0;overflow:hidden">
+    <table class="data-table"><thead><tr><th>Mã DVKT</th><th>Tên dịch vụ</th><th>Nhóm</th><th>Mã BHYT</th><th>Giá BHYT</th><th>Tuyến</th><th>Trạng thái</th></tr></thead><tbody>
+      <tr onclick="showPage('svcdetail')" style="cursor:pointer"><td class="code">XN-GLU</td><td><strong>XN Glucose máu</strong></td><td>Xét nghiệm</td><td>18.0002</td><td class="amount">52,000</td><td>Tuyến TW</td><td><span class="status active">Hoạt động</span></td></tr>
+      <tr style="cursor:pointer"><td class="code">XN-HBA1C</td><td><strong>XN HbA1c</strong></td><td>Xét nghiệm</td><td>18.0045</td><td class="amount">85,000</td><td>Tuyến TW</td><td><span class="status active">Hoạt động</span></td></tr>
+      <tr style="cursor:pointer"><td class="code">SA-OB</td><td><strong>SA ổ bụng tổng quát</strong></td><td>CĐHA</td><td>19.0012</td><td class="amount">120,000</td><td>Tuyến tỉnh</td><td><span class="status active">Hoạt động</span></td></tr>
+      <tr style="cursor:pointer"><td class="code">CT-NGUC</td><td><strong>CT Scanner ngực có cản quang</strong></td><td>CĐHA</td><td>19.0058</td><td class="amount">1,180,000</td><td>Tuyến TW</td><td><span class="status active">Hoạt động</span></td></tr>
+      <tr style="cursor:pointer"><td class="code">ECG-12</td><td><strong>Điện tâm đồ 12 chuyển đạo</strong></td><td>TDCN</td><td>20.0003</td><td class="amount">68,000</td><td>Tuyến huyện</td><td><span class="status active">Hoạt động</span></td></tr>
+      <tr style="cursor:pointer"><td class="code">XN-CBC</td><td><strong>XN Công thức máu (CBC)</strong></td><td>Xét nghiệm</td><td>18.0001</td><td class="amount">38,000</td><td>Tuyến TW</td><td><span class="status active">Hoạt động</span></td></tr>
+    </tbody></table>
+    <div class="pagination"><span>1-6 / 248</span><div class="pg-btns"><button class="btn btn-sm btn-primary">1</button><button class="btn btn-sm btn-outline">2</button><button class="btn btn-sm btn-outline">...</button><button class="btn btn-sm btn-outline">42</button></div></div>
+  </div>
+</div>
+
+<!-- ═══════ SERVICE DETAIL ═══════ -->
+<div class="page" id="page-svcdetail">
+  <div class="page-header"><div><h1>XN-GLU — Xét nghiệm Glucose máu</h1><div style="font-size:13px;color:var(--text-secondary);margin-top:4px">Nhóm: Xét nghiệm • Tuyến TW • <span class="status active" style="font-size:12px">Hoạt động</span></div></div>
+  <div class="actions"><button class="btn btn-outline">Sửa</button><button class="btn btn-primary">Tạo ĐMKTKT</button></div></div>
+  <div class="form-section"><div class="form-section-header">Thông tin dịch vụ</div><div class="form-section-body">
+    <div class="form-row"><div class="form-group"><label>Mã DVKT <span class="req">*</span></label><input class="form-control" value="XN-GLU"></div><div class="form-group"><label>Tên dịch vụ <span class="req">*</span></label><input class="form-control" value="Xét nghiệm Glucose máu"></div></div>
+    <div class="form-row three"><div class="form-group"><label>Nhóm DVKT <span class="req">*</span></label><select class="form-control"><option selected>Xét nghiệm</option><option>CĐHA</option><option>TDCN</option><option>Thủ thuật</option><option>Phẫu thuật</option><option>PHCN</option><option>Nội soi</option></select></div><div class="form-group"><label>Chuyên khoa</label><input class="form-control" value="Sinh hóa"></div><div class="form-group"><label>Tuyến KCB</label><select class="form-control"><option selected>Tuyến TW</option><option>Tuyến tỉnh</option><option>Tuyến huyện</option><option>Tuyến xã</option></select></div></div>
+    <div class="form-row three"><div class="form-group"><label>Mã BHYT</label><input class="form-control" value="18.0002"></div><div class="form-group"><label>Giá BHYT tham chiếu</label><input class="form-control" value="52,000"></div><div class="form-group"><label>Khoa/Phòng</label><input class="form-control" value="Khoa Xét nghiệm"></div></div>
+    <div class="form-group"><label>Mô tả</label><textarea class="form-control" rows="3">Xét nghiệm định lượng glucose trong huyết thanh/huyết tương bằng phương pháp enzyme (GOD-PAP). Chỉ định: tầm soát/theo dõi đái tháo đường, đánh giá rối loạn chuyển hóa đường.</textarea></div>
+  </div></div>
+  <div class="card"><div class="card-header"><h3>Phiếu ĐMKTKT liên quan</h3></div>
+    <table class="data-table"><thead><tr><th>Mã phiếu</th><th>Phiên bản</th><th>Giá thành</th><th>Trạng thái</th><th>Ngày</th></tr></thead><tbody>
+      <tr><td class="code">ĐMKTKT-2026-0156</td><td>v1.0</td><td class="amount">45,200</td><td><span class="status pending">Chờ duyệt</span></td><td>11/05/2026</td></tr>
+    </tbody></table>
+  </div>
+</div>
+
+<!-- ═══════ STAFF LIST ═══════ -->
+<div class="page" id="page-staff">
+  <div class="page-header"><h1>Chức danh nhân sự</h1><div class="actions"><button class="btn btn-outline">Nhập Excel</button><button class="btn btn-primary" onclick="showPage('staffdetail')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Thêm chức danh</button></div></div>
+  <div class="filter-bar"><button class="filter-chip active">Tất cả</button><button class="filter-chip">Bác sĩ</button><button class="filter-chip">Điều dưỡng</button><button class="filter-chip">KTV</button><button class="filter-chip">Dược sĩ</button><button class="filter-chip">Hộ lý</button></div>
+  <div class="card" style="padding:0;overflow:hidden">
+    <table class="data-table"><thead><tr><th>Mã</th><th>Chức danh</th><th>Nhóm</th><th>Ngạch VC</th><th>Bậc</th><th>HS lương</th><th>CP/phút</th><th>CP/giờ</th></tr></thead><tbody>
+      <tr onclick="showPage('staffdetail')" style="cursor:pointer"><td class="code">BS-CKI</td><td><strong>Bác sĩ CK I</strong></td><td>Bác sĩ</td><td>V.08.01.02</td><td>5</td><td>3.66</td><td class="amount">1,200</td><td class="amount">72,000</td></tr>
+      <tr style="cursor:pointer"><td class="code">BS-CKII</td><td><strong>Bác sĩ CK II</strong></td><td>Bác sĩ</td><td>V.08.01.01</td><td>7</td><td>5.08</td><td class="amount">1,650</td><td class="amount">99,000</td></tr>
+      <tr style="cursor:pointer"><td class="code">KTV-XN</td><td><strong>KTV Xét nghiệm</strong></td><td>KTV</td><td>V.08.05.12</td><td>4</td><td>2.72</td><td class="amount">680</td><td class="amount">40,800</td></tr>
+      <tr style="cursor:pointer"><td class="code">DD-DH</td><td><strong>Điều dưỡng ĐH</strong></td><td>Điều dưỡng</td><td>V.08.05.11</td><td>3</td><td>2.46</td><td class="amount">620</td><td class="amount">37,200</td></tr>
+      <tr style="cursor:pointer"><td class="code">HL-01</td><td><strong>Hộ lý</strong></td><td>Hộ lý</td><td>V.08.08.15</td><td>2</td><td>2.10</td><td class="amount">600</td><td class="amount">36,000</td></tr>
+      <tr style="cursor:pointer"><td class="code">DS-DH</td><td><strong>Dược sĩ Đại học</strong></td><td>Dược sĩ</td><td>V.08.08.22</td><td>4</td><td>3.33</td><td class="amount">980</td><td class="amount">58,800</td></tr>
+    </tbody></table>
+  </div>
+</div>
+
+<!-- ═══════ STAFF DETAIL ═══════ -->
+<div class="page" id="page-staffdetail">
+  <div class="page-header"><div><h1>BS-CKI — Bác sĩ Chuyên khoa I</h1><div style="font-size:13px;color:var(--text-secondary);margin-top:4px">Nhóm: Bác sĩ • Ngạch V.08.01.02</div></div>
+  <div class="actions"><button class="btn btn-outline">Sửa</button><button class="btn btn-primary">Lưu</button></div></div>
+  <div class="form-section"><div class="form-section-header">Thông tin chức danh</div><div class="form-section-body">
+    <div class="form-row three"><div class="form-group"><label>Mã chức danh <span class="req">*</span></label><input class="form-control" value="BS-CKI"></div><div class="form-group"><label>Tên chức danh <span class="req">*</span></label><input class="form-control" value="Bác sĩ Chuyên khoa I"></div><div class="form-group"><label>Nhóm <span class="req">*</span></label><select class="form-control"><option selected>Bác sĩ</option><option>Điều dưỡng</option><option>Kỹ thuật viên</option><option>Dược sĩ</option><option>Hộ lý</option></select></div></div>
+  </div></div>
+  <div class="form-section"><div class="form-section-header">Thông tin lương</div><div class="form-section-body">
+    <div class="form-row three"><div class="form-group"><label>Ngạch viên chức</label><input class="form-control" value="V.08.01.02"></div><div class="form-group"><label>Bậc lương <span class="req">*</span></label><input class="form-control" type="number" value="5"></div><div class="form-group"><label>Hệ số lương <span class="req">*</span></label><input class="form-control" type="number" value="3.66" step="0.01"></div></div>
+    <div class="form-row three"><div class="form-group"><label>Phụ cấp ưu đãi nghề (%)</label><input class="form-control" type="number" value="40"></div><div class="form-group"><label>Phụ cấp độc hại (%)</label><input class="form-control" type="number" value="0.3"></div><div class="form-group"><label>PC trách nhiệm (HS)</label><input class="form-control" type="number" value="0.3" step="0.1"></div></div>
+  </div></div>
+  <div class="form-section"><div class="form-section-header">Chi phí tính toán (tự động)</div><div class="form-section-body">
+    <div class="form-row three"><div class="form-group"><label>CP/phút (VNĐ)</label><input class="form-control ro" value="1,200" readonly></div><div class="form-group"><label>CP/giờ (VNĐ)</label><input class="form-control ro" value="72,000" readonly></div><div class="form-group"><label>Lương tháng tham chiếu</label><input class="form-control ro" value="12,672,000" readonly></div></div>
+    <p style="font-size:12px;color:var(--text-muted);margin-top:8px">Công thức: CP/phút = (Lương cơ sở × HS lương × (1 + PC) × (1 + BHXH)) / (Ngày LV × Giờ LV × 60)</p>
+  </div></div>
+</div>
+
+<!-- ═══════ CONSUMABLE ═══════ -->
+<div class="page" id="page-consumable">
+  <div class="page-header"><h1>Vật tư tiêu hao</h1><div class="actions"><button class="btn btn-outline">Nhập Excel</button><button class="btn btn-primary"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Thêm vật tư</button></div></div>
+  <div class="filter-bar"><button class="filter-chip active">Tất cả (186)</button><button class="filter-chip">VT chung (98)</button><button class="filter-chip">VT chuyên khoa (62)</button><button class="filter-chip">VT phẫu thuật (26)</button></div>
+  <div class="card" style="padding:0;overflow:hidden">
+    <table class="data-table"><thead><tr><th>Mã VT</th><th>Tên vật tư</th><th>Nhóm</th><th>ĐVT</th><th>Đơn giá</th><th>NCC</th><th>Quy cách</th><th>Cập nhật giá</th></tr></thead><tbody>
+      <tr><td class="code">VT-OTT</td><td><strong>Ống nghiệm tím EDTA 3ml</strong></td><td>VT chung</td><td>cái</td><td class="amount">3,500</td><td>BD Vacutainer</td><td>Hộp 100</td><td>01/04/2026</td></tr>
+      <tr><td class="code">VT-KTL</td><td><strong>Kim lấy máu 21G</strong></td><td>VT chung</td><td>cái</td><td class="amount">2,200</td><td>BD</td><td>Hộp 100</td><td>01/04/2026</td></tr>
+      <tr><td class="code">VT-BON</td><td><strong>Bông cồn sát khuẩn</strong></td><td>VT chung</td><td>miếng</td><td class="amount">500</td><td>Bảo Thạch</td><td>Gói 200</td><td>15/03/2026</td></tr>
+      <tr><td class="code">VT-GTV</td><td><strong>Găng tay y tế không bột</strong></td><td>VT chung</td><td>đôi</td><td class="amount">1,500</td><td>Top Glove</td><td>Hộp 100</td><td>01/04/2026</td></tr>
+      <tr><td class="code">VT-BKN</td><td><strong>Băng keo cá nhân</strong></td><td>VT chung</td><td>cái</td><td class="amount">300</td><td>3M</td><td>Hộp 100</td><td>20/03/2026</td></tr>
+      <tr><td class="code">VT-OVD</td><td><strong>Ống nghiệm vàng SST 5ml</strong></td><td>VT chung</td><td>cái</td><td class="amount">4,200</td><td>BD Vacutainer</td><td>Hộp 100</td><td>01/04/2026</td></tr>
+    </tbody></table>
+    <div class="pagination"><span>1-6 / 186</span><div class="pg-btns"><button class="btn btn-sm btn-primary">1</button><button class="btn btn-sm btn-outline">2</button><button class="btn btn-sm btn-outline">...</button></div></div>
+  </div>
+</div>
+
+<!-- ═══════ REAGENT ═══════ -->
+<div class="page" id="page-reagent">
+  <div class="page-header"><h1>Hóa chất / Sinh phẩm</h1><div class="actions"><button class="btn btn-outline">Nhập Excel</button><button class="btn btn-primary"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Thêm hóa chất</button></div></div>
+  <div class="stat-grid" style="grid-template-columns:repeat(4,1fr)"><div class="stat-card"><div class="stat-value" style="font-size:22px">124</div><div class="stat-label">Tổng mã hóa chất</div></div><div class="stat-card"><div class="stat-value" style="font-size:22px">68</div><div class="stat-label">Roche</div></div><div class="stat-card"><div class="stat-value" style="font-size:22px">32</div><div class="stat-label">Sysmex</div></div><div class="stat-card"><div class="stat-value" style="font-size:22px">24</div><div class="stat-label">Khác</div></div></div>
+  <div class="card" style="padding:0;overflow:hidden">
+    <table class="data-table"><thead><tr><th>Mã HC</th><th>Tên hóa chất</th><th>Hãng SX</th><th>Xuất xứ</th><th>Quy cách</th><th>Test/QC</th><th>Giá/QC</th><th>Giá/test</th><th>Hao hụt</th></tr></thead><tbody>
+      <tr><td class="code">HC-GLU</td><td><strong>Glucose GOD-PAP</strong></td><td>Roche</td><td>Đức</td><td>Hộp 500 test</td><td>500</td><td class="amount">5,600,000</td><td class="amount">11,200</td><td>5%</td></tr>
+      <tr><td class="code">HC-HBA</td><td><strong>HbA1c Turbidimetric</strong></td><td>Roche</td><td>Đức</td><td>Hộp 100 test</td><td>100</td><td class="amount">6,800,000</td><td class="amount">68,000</td><td>3%</td></tr>
+      <tr><td class="code">HC-CAL</td><td><strong>Calibrator Precinorm U</strong></td><td>Roche</td><td>Đức</td><td>Lọ 3ml</td><td>—</td><td class="amount">44,400</td><td>—</td><td>3%</td></tr>
+      <tr><td class="code">HC-CBC</td><td><strong>CBC Reagent Pack</strong></td><td>Sysmex</td><td>Nhật Bản</td><td>Hộp 2000 test</td><td>2000</td><td class="amount">18,000,000</td><td class="amount">9,000</td><td>5%</td></tr>
+      <tr><td class="code">HC-CRP</td><td><strong>CRP Latex HS</strong></td><td>Roche</td><td>Đức</td><td>Hộp 300 test</td><td>300</td><td class="amount">8,400,000</td><td class="amount">28,000</td><td>5%</td></tr>
+    </tbody></table>
+    <div class="pagination"><span>1-5 / 124</span><div class="pg-btns"><button class="btn btn-sm btn-primary">1</button><button class="btn btn-sm btn-outline">2</button><button class="btn btn-sm btn-outline">...</button></div></div>
+  </div>
+</div>
+
+<!-- ═══════ EQUIPMENT ═══════ -->
+<div class="page" id="page-equipment">
+  <div class="page-header"><h1>Thiết bị y tế</h1><div class="actions"><button class="btn btn-outline">Nhập Excel</button><button class="btn btn-primary"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Thêm thiết bị</button></div></div>
+  <div class="stat-grid" style="grid-template-columns:repeat(4,1fr)"><div class="stat-card"><div class="stat-value" style="font-size:22px">56</div><div class="stat-label">Tổng thiết bị</div></div><div class="stat-card"><div class="stat-value" style="font-size:22px;color:var(--accent)">42</div><div class="stat-label">Đang khấu hao</div></div><div class="stat-card"><div class="stat-value" style="font-size:22px;color:var(--text-muted)">14</div><div class="stat-label">Hết khấu hao</div></div><div class="stat-card"><div class="stat-value" style="font-size:22px">285 tỷ</div><div class="stat-label">Tổng nguyên giá</div></div></div>
+  <div class="card" style="padding:0;overflow:hidden">
+    <table class="data-table"><thead><tr><th>Mã TB</th><th>Tên thiết bị</th><th>Hãng / Model</th><th>Nguyên giá</th><th>TG KH</th><th>KH/phút</th><th>BT/phút</th><th>Khoa</th><th>Trạng thái</th></tr></thead><tbody>
+      <tr><td class="code">TB-C501</td><td><strong>Cobas c501</strong></td><td>Roche</td><td class="amount">8,500,000,000</td><td>10 năm</td><td class="amount">1,200</td><td class="amount">600</td><td>Khoa XN</td><td><span class="status active">KH</span></td></tr>
+      <tr><td class="code">TB-XN02</td><td><strong>Sysmex XN-1000</strong></td><td>Sysmex</td><td class="amount">3,200,000,000</td><td>8 năm</td><td class="amount">580</td><td class="amount">280</td><td>Khoa XN</td><td><span class="status active">KH</span></td></tr>
+      <tr><td class="code">TB-SA01</td><td><strong>GE Logiq P9</strong></td><td>GE Healthcare</td><td class="amount">1,800,000,000</td><td>8 năm</td><td class="amount">420</td><td class="amount">180</td><td>Khoa CĐHA</td><td><span class="status active">KH</span></td></tr>
+      <tr><td class="code">TB-CT01</td><td><strong>CT 128 lát cắt</strong></td><td>Siemens</td><td class="amount">25,000,000,000</td><td>12 năm</td><td class="amount">2,800</td><td class="amount">1,200</td><td>Khoa CĐHA</td><td><span class="status active">KH</span></td></tr>
+      <tr><td class="code">TB-ECG</td><td><strong>Điện tim 12 kênh</strong></td><td>Nihon Kohden</td><td class="amount">180,000,000</td><td>7 năm</td><td class="amount">50</td><td class="amount">20</td><td>Khoa TDCN</td><td><span class="status draft">Hết KH</span></td></tr>
+    </tbody></table>
+  </div>
+</div>
+
+<!-- ═══════ LEGAL ═══════ -->
+<div class="page" id="page-legal">
+  <div class="page-header"><h1>Văn bản pháp lý</h1><div class="actions"><button class="btn btn-primary"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Thêm văn bản</button></div></div>
+  <div class="stat-grid" style="grid-template-columns:repeat(3,1fr)"><div class="stat-card"><div class="stat-value" style="font-size:22px">18</div><div class="stat-label">Tổng văn bản</div></div><div class="stat-card"><div class="stat-value" style="font-size:22px;color:var(--accent)">15</div><div class="stat-label">Còn hiệu lực</div></div><div class="stat-card"><div class="stat-value" style="font-size:22px;color:var(--danger)">3</div><div class="stat-label">Hết hiệu lực</div></div></div>
+  <div class="filter-bar"><button class="filter-chip active">Tất cả</button><button class="filter-chip">Còn hiệu lực</button><button class="filter-chip">Hết hiệu lực</button><button class="filter-chip">Đã thay thế</button></div>
+  <div class="card" style="padding:0;overflow:hidden">
+    <table class="data-table"><thead><tr><th>Số hiệu</th><th>Tên văn bản</th><th>Cơ quan</th><th>Ngày ban hành</th><th>Ngày hiệu lực</th><th>Trạng thái</th><th>ĐMKTKT sử dụng</th></tr></thead><tbody>
+      <tr><td class="code">TT 21/2024/TT-BYT</td><td><strong>Quy định giá DVKCB BHYT</strong></td><td>Bộ Y tế</td><td>15/11/2024</td><td>01/01/2025</td><td><span class="status active">Còn HL</span></td><td>124</td></tr>
+      <tr><td class="code">TT 37/2018/TT-BYT</td><td><strong>Mức tối đa khung giá DVYT</strong></td><td>Bộ Y tế</td><td>30/11/2018</td><td>15/01/2019</td><td><span class="status active">Còn HL</span></td><td>98</td></tr>
+      <tr><td class="code">TT 19/2024/TT-BYT</td><td><strong>Hướng dẫn xây dựng ĐMKTKT</strong></td><td>Bộ Y tế</td><td>01/06/2024</td><td>01/07/2024</td><td><span class="status active">Còn HL</span></td><td>156</td></tr>
+      <tr><td class="code">NĐ 146/2018/NĐ-CP</td><td><strong>Chi tiết Luật BHYT</strong></td><td>Chính phủ</td><td>17/10/2018</td><td>01/12/2018</td><td><span class="status active">Còn HL</span></td><td>45</td></tr>
+      <tr><td class="code">TT 39/2018/TT-BYT</td><td><strong>Định mức KT-KT đối với DV y tế</strong></td><td>Bộ Y tế</td><td>30/11/2018</td><td>15/01/2019</td><td><span class="status expired">Hết HL</span></td><td>0</td></tr>
+    </tbody></table>
+  </div>
+</div>
+
+<!-- ═══════ REPORT ═══════ -->
+<div class="page" id="page-report">
+  <div class="page-header"><h1>Báo cáo & Phân tích</h1><div class="actions"><button class="btn btn-outline"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Xuất Excel</button><button class="btn btn-outline">Xuất PDF</button></div></div>
+
+  <div class="tabs" id="reportTabs">
+    <button class="tab-btn active" onclick="showSubTab('rpt','tonghop',this)">Tổng hợp giá thành</button>
+    <button class="tab-btn" onclick="showSubTab('rpt','sosanh',this)">So sánh BHYT</button>
+    <button class="tab-btn" onclick="showSubTab('rpt','nhom',this)">Theo nhóm DVKT</button>
+    <button class="tab-btn" onclick="showSubTab('rpt','mophong',this)">Xu hướng</button>
+  </div>
+
+  <!-- Sub: Tổng hợp -->
+  <div class="sub-tab-content active" id="rpt-tonghop">
+    <div class="stat-grid" style="grid-template-columns:repeat(4,1fr)"><div class="stat-card"><div class="stat-value" style="font-size:22px">124</div><div class="stat-label">DVKT đã duyệt ĐMKTKT</div></div><div class="stat-card"><div class="stat-value" style="font-size:22px;color:var(--accent)">78,450</div><div class="stat-label">Giá thành TB (VNĐ)</div></div><div class="stat-card"><div class="stat-value" style="font-size:22px;color:var(--accent)">62%</div><div class="stat-label">Tỷ lệ có lãi</div></div><div class="stat-card"><div class="stat-value" style="font-size:22px;color:var(--danger)">25</div><div class="stat-label">Giá thành > BHYT</div></div></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+      <div class="card"><div class="card-header"><h3>Giá thành theo nhóm DVKT</h3></div>
+        <div class="chart-bars" style="height:200px"><div class="chart-bar-wrapper"><div class="chart-bar-value">58K</div><div class="chart-bar" style="height:46%;background:linear-gradient(180deg,var(--primary),#3B82F6)"></div><div class="chart-bar-label">XN</div></div><div class="chart-bar-wrapper"><div class="chart-bar-value">245K</div><div class="chart-bar" style="height:78%;background:linear-gradient(180deg,var(--accent),#34D399)"></div><div class="chart-bar-label">CĐHA</div></div><div class="chart-bar-wrapper"><div class="chart-bar-value">72K</div><div class="chart-bar" style="height:52%;background:linear-gradient(180deg,var(--warning),#FBBF24)"></div><div class="chart-bar-label">TDCN</div></div><div class="chart-bar-wrapper"><div class="chart-bar-value">185K</div><div class="chart-bar" style="height:68%;background:linear-gradient(180deg,var(--purple),#A78BFA)"></div><div class="chart-bar-label">Thủ thuật</div></div><div class="chart-bar-wrapper"><div class="chart-bar-value">520K</div><div class="chart-bar" style="height:100%;background:linear-gradient(180deg,var(--orange),#FB923C)"></div><div class="chart-bar-label">Phẫu thuật</div></div></div>
+      </div>
+      <div class="card"><div class="card-header"><h3>Top 5 chênh lệch âm lớn nhất</h3></div>
+        <div class="info-row"><div class="info-label">CT Scanner ngực có cản quang</div><div class="info-value" style="color:var(--danger);font-family:monospace;font-weight:600">-70,000</div></div>
+        <div class="info-row"><div class="info-label">MRI sọ não có thuốc</div><div class="info-value" style="color:var(--danger);font-family:monospace;font-weight:600">-45,000</div></div>
+        <div class="info-row"><div class="info-label">Nội soi dạ dày can thiệp</div><div class="info-value" style="color:var(--danger);font-family:monospace;font-weight:600">-32,000</div></div>
+        <div class="info-row"><div class="info-label">SA tim qua thành ngực</div><div class="info-value" style="color:var(--danger);font-family:monospace;font-weight:600">-15,200</div></div>
+        <div class="info-row"><div class="info-label">SA ổ bụng tổng quát</div><div class="info-value" style="color:var(--danger);font-family:monospace;font-weight:600">-8,500</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sub: So sánh BHYT -->
+  <div class="sub-tab-content" id="rpt-sosanh">
+    <div class="stat-grid" style="grid-template-columns:repeat(3,1fr)"><div class="stat-card" style="border-left:4px solid var(--accent)"><div class="stat-value" style="font-size:22px;color:var(--accent)">97</div><div class="stat-label">DVKT giá thành &lt; BHYT (Lãi)</div></div><div class="stat-card" style="border-left:4px solid var(--danger)"><div class="stat-value" style="font-size:22px;color:var(--danger)">25</div><div class="stat-label">DVKT giá thành &gt; BHYT (Lỗ)</div></div><div class="stat-card" style="border-left:4px solid var(--warning)"><div class="stat-value" style="font-size:22px;color:var(--warning)">34</div><div class="stat-label">Hòa vốn (±5%)</div></div></div>
+    <div class="card"><div class="card-header"><h3>Chi tiết so sánh giá thành vs BHYT</h3></div>
+      <table class="data-table"><thead><tr><th>DVKT</th><th>Nhóm</th><th>Giá thành</th><th>Giá BHYT</th><th>Chênh lệch</th><th>%</th><th>P/L</th></tr></thead><tbody>
+        <tr><td><strong>CT Scanner ngực</strong></td><td>CĐHA</td><td class="amount">1,250,000</td><td class="amount">1,180,000</td><td class="amount" style="color:var(--danger)">-70,000</td><td class="amount" style="color:var(--danger)">-5.9%</td><td><span class="status rejected">Lỗ</span></td></tr>
+        <tr><td><strong>MRI sọ não</strong></td><td>CĐHA</td><td class="amount">2,845,000</td><td class="amount">2,800,000</td><td class="amount" style="color:var(--danger)">-45,000</td><td class="amount" style="color:var(--danger)">-1.6%</td><td><span class="status rejected">Lỗ</span></td></tr>
+        <tr><td><strong>XN Glucose</strong></td><td>XN</td><td class="amount">45,200</td><td class="amount">52,000</td><td class="amount" style="color:var(--accent)">+6,800</td><td class="amount" style="color:var(--accent)">+15.0%</td><td><span class="status approved">Lãi</span></td></tr>
+        <tr><td><strong>XN HbA1c</strong></td><td>XN</td><td class="amount">78,400</td><td class="amount">85,000</td><td class="amount" style="color:var(--accent)">+6,600</td><td class="amount" style="color:var(--accent)">+8.4%</td><td><span class="status approved">Lãi</span></td></tr>
+        <tr><td><strong>ECG 12 CĐ</strong></td><td>TDCN</td><td class="amount">65,800</td><td class="amount">68,000</td><td class="amount" style="color:var(--accent)">+2,200</td><td class="amount" style="color:var(--accent)">+3.3%</td><td><span class="status pending">Hòa vốn</span></td></tr>
+      </tbody></table>
+    </div>
+  </div>
+
+  <!-- Sub: Theo nhóm -->
+  <div class="sub-tab-content" id="rpt-nhom">
+    <div class="card" style="margin-bottom:16px"><div class="card-header"><h3>Thống kê theo nhóm DVKT</h3></div>
+      <table class="data-table"><thead><tr><th>Nhóm DVKT</th><th>Số DVKT</th><th>GT trung bình</th><th>GT thấp nhất</th><th>GT cao nhất</th><th>Tỷ lệ lãi</th><th>Cơ cấu NC</th><th>Cơ cấu HC</th></tr></thead><tbody>
+        <tr><td><strong>Xét nghiệm</strong></td><td>89</td><td class="amount">58,200</td><td class="amount">18,500</td><td class="amount">245,000</td><td style="color:var(--accent);font-weight:600">78%</td><td>30%</td><td>42%</td></tr>
+        <tr><td><strong>CĐHA</strong></td><td>45</td><td class="amount">245,800</td><td class="amount">85,000</td><td class="amount">2,850,000</td><td style="color:var(--warning);font-weight:600">52%</td><td>25%</td><td>8%</td></tr>
+        <tr><td><strong>TDCN</strong></td><td>38</td><td class="amount">72,400</td><td class="amount">35,000</td><td class="amount">185,000</td><td style="color:var(--accent);font-weight:600">71%</td><td>45%</td><td>5%</td></tr>
+        <tr><td><strong>Thủ thuật</strong></td><td>42</td><td class="amount">185,600</td><td class="amount">65,000</td><td class="amount">520,000</td><td style="color:var(--warning);font-weight:600">55%</td><td>38%</td><td>15%</td></tr>
+        <tr><td><strong>Phẫu thuật</strong></td><td>34</td><td class="amount">520,000</td><td class="amount">180,000</td><td class="amount">3,500,000</td><td style="color:var(--danger);font-weight:600">42%</td><td>42%</td><td>12%</td></tr>
+      </tbody></table>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+      <div class="card"><div class="card-header"><h3>Cơ cấu CP theo nhóm — Xét nghiệm</h3></div>
+        <div class="cost-breakdown" style="height:20px"><div class="cost-seg" style="flex:30;background:var(--primary)"></div><div class="cost-seg" style="flex:15;background:var(--warning)"></div><div class="cost-seg" style="flex:42;background:var(--accent)"></div><div class="cost-seg" style="flex:8;background:var(--purple)"></div><div class="cost-seg" style="flex:5;background:var(--orange)"></div></div>
+        <div style="display:flex;gap:12px;margin-top:8px;font-size:12px;flex-wrap:wrap"><div class="legend-item"><div class="legend-dot" style="background:var(--primary)"></div>NC 30%</div><div class="legend-item"><div class="legend-dot" style="background:var(--warning)"></div>VT 15%</div><div class="legend-item"><div class="legend-dot" style="background:var(--accent)"></div>HC 42%</div><div class="legend-item"><div class="legend-dot" style="background:var(--purple)"></div>TB 8%</div><div class="legend-item"><div class="legend-dot" style="background:var(--orange)"></div>QL 5%</div></div>
+      </div>
+      <div class="card"><div class="card-header"><h3>Cơ cấu CP theo nhóm — CĐHA</h3></div>
+        <div class="cost-breakdown" style="height:20px"><div class="cost-seg" style="flex:25;background:var(--primary)"></div><div class="cost-seg" style="flex:12;background:var(--warning)"></div><div class="cost-seg" style="flex:8;background:var(--accent)"></div><div class="cost-seg" style="flex:45;background:var(--purple)"></div><div class="cost-seg" style="flex:10;background:var(--orange)"></div></div>
+        <div style="display:flex;gap:12px;margin-top:8px;font-size:12px;flex-wrap:wrap"><div class="legend-item"><div class="legend-dot" style="background:var(--primary)"></div>NC 25%</div><div class="legend-item"><div class="legend-dot" style="background:var(--warning)"></div>VT 12%</div><div class="legend-item"><div class="legend-dot" style="background:var(--accent)"></div>HC 8%</div><div class="legend-item"><div class="legend-dot" style="background:var(--purple)"></div>TB 45%</div><div class="legend-item"><div class="legend-dot" style="background:var(--orange)"></div>QL 10%</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sub: Xu hướng -->
+  <div class="sub-tab-content" id="rpt-mophong">
+    <div class="card" style="margin-bottom:16px"><div class="card-header"><h3>Xu hướng giá thành theo tháng (6 tháng gần nhất)</h3></div>
+      <div class="chart-bars" style="height:180px">
+        <div class="chart-bar-wrapper"><div class="chart-bar-value">72K</div><div class="chart-bar" style="height:72%;background:linear-gradient(180deg,var(--primary),#60A5FA)"></div><div class="chart-bar-label">T12/25</div></div>
+        <div class="chart-bar-wrapper"><div class="chart-bar-value">73K</div><div class="chart-bar" style="height:73%;background:linear-gradient(180deg,var(--primary),#60A5FA)"></div><div class="chart-bar-label">T1/26</div></div>
+        <div class="chart-bar-wrapper"><div class="chart-bar-value">74K</div><div class="chart-bar" style="height:74%;background:linear-gradient(180deg,var(--primary),#60A5FA)"></div><div class="chart-bar-label">T2/26</div></div>
+        <div class="chart-bar-wrapper"><div class="chart-bar-value">76K</div><div class="chart-bar" style="height:76%;background:linear-gradient(180deg,var(--warning),#FBBF24)"></div><div class="chart-bar-label">T3/26</div></div>
+        <div class="chart-bar-wrapper"><div class="chart-bar-value">77K</div><div class="chart-bar" style="height:77%;background:linear-gradient(180deg,var(--warning),#FBBF24)"></div><div class="chart-bar-label">T4/26</div></div>
+        <div class="chart-bar-wrapper"><div class="chart-bar-value">78K</div><div class="chart-bar" style="height:78%;background:linear-gradient(180deg,var(--danger),#F87171)"></div><div class="chart-bar-label">T5/26</div></div>
+      </div>
+      <p style="font-size:12px;color:var(--text-muted);margin-top:12px;text-align:center">Giá thành trung bình tăng 8.3% trong 6 tháng, chủ yếu do tăng giá hóa chất nhập khẩu.</p>
+    </div>
+    <div class="card"><div class="card-header"><h3>Nhân tố tác động chính</h3></div>
+      <div class="info-row"><div class="info-label">Tăng giá hóa chất Roche Q1/2026</div><div class="info-value" style="color:var(--danger);font-weight:600">+12% → Tác động +3.4% giá thành XN</div></div>
+      <div class="info-row"><div class="info-label">Điều chỉnh lương cơ sở 07/2025</div><div class="info-value" style="color:var(--warning);font-weight:600">2,340,000 VNĐ → +15% chi phí nhân công</div></div>
+      <div class="info-row"><div class="info-label">Khấu hao CT 128 lát cắt (mới)</div><div class="info-value" style="color:var(--danger);font-weight:600">25 tỷ / 12 năm → Tăng KH/phút CĐHA</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ SETTINGS ═══════ -->
+<div class="page" id="page-settings">
+  <div class="page-header"><h1>Cài đặt hệ thống</h1><div class="actions"><button class="btn btn-primary">Lưu tất cả</button></div></div>
+
+  <div class="tabs" id="settingsTabs">
+    <button class="tab-btn active" onclick="showSubTab('stg','general',this)">Tham số chung</button>
+    <button class="tab-btn" onclick="showSubTab('stg','insurance',this)">Bảo hiểm</button>
+    <button class="tab-btn" onclick="showSubTab('stg','working',this)">Thời gian LV</button>
+    <button class="tab-btn" onclick="showSubTab('stg','hospital',this)">Bệnh viện</button>
+  </div>
+
+  <div class="sub-tab-content active" id="stg-general">
+    <div class="form-section"><div class="form-section-header">Tham số lương & chi phí</div><div class="form-section-body">
+      <div class="form-row"><div class="form-group"><label>Lương cơ sở (VNĐ) <span class="req">*</span></label><input class="form-control" value="2,340,000"></div><div class="form-group"><label>Tỷ lệ CP quản lý mặc định (%)</label><input class="form-control" value="15"></div></div>
+      <div class="form-row"><div class="form-group"><label>Tỷ lệ bảo trì TB (%/năm)</label><input class="form-control" value="5"></div><div class="form-group"><label>Biên lợi nhuận (%) — BV tư nhân</label><input class="form-control" value="0"></div></div>
+      <p style="font-size:12px;color:var(--text-muted);margin-top:8px">Lương cơ sở dùng để tính chi phí nhân công/phút cho tất cả chức danh. Khi thay đổi, hệ thống tự động cập nhật CP/phút.</p>
+    </div></div>
+  </div>
+
+  <div class="sub-tab-content" id="stg-insurance">
+    <div class="form-section"><div class="form-section-header">Tỷ lệ bảo hiểm & trích nộp</div><div class="form-section-body">
+      <div class="form-row four"><div class="form-group"><label>BHXH (%) <span class="req">*</span></label><input class="form-control" value="17.5"></div><div class="form-group"><label>BHYT (%) <span class="req">*</span></label><input class="form-control" value="3"></div><div class="form-group"><label>BHTN (%) <span class="req">*</span></label><input class="form-control" value="1"></div><div class="form-group"><label>KPCĐ (%) <span class="req">*</span></label><input class="form-control" value="2"></div></div>
+      <div style="background:var(--primary-light);padding:12px 16px;border-radius:var(--radius-sm);margin-top:8px"><div style="font-size:13px;font-weight:600;color:var(--primary)">Tổng trích nộp: 23.5%</div><div style="font-size:12px;color:var(--text-secondary);margin-top:4px">Áp dụng cho tất cả tính toán chi phí nhân công.</div></div>
+    </div></div>
+  </div>
+
+  <div class="sub-tab-content" id="stg-working">
+    <div class="form-section"><div class="form-section-header">Thời gian làm việc</div><div class="form-section-body">
+      <div class="form-row"><div class="form-group"><label>Số ngày làm việc/năm <span class="req">*</span></label><input class="form-control" type="number" value="260"></div><div class="form-group"><label>Số giờ làm việc/ngày <span class="req">*</span></label><input class="form-control" type="number" value="8" step="0.5"></div></div>
+      <div style="background:var(--bg);padding:12px 16px;border-radius:var(--radius-sm);margin-top:8px">
+        <div style="font-size:13px;font-weight:600">Tổng phút làm việc/năm: <span style="color:var(--primary)">124,800 phút</span></div>
+        <div style="font-size:12px;color:var(--text-secondary);margin-top:4px">= 260 ngày × 8 giờ × 60 phút</div>
+      </div>
+    </div></div>
+  </div>
+
+  <div class="sub-tab-content" id="stg-hospital">
+    <div class="form-section"><div class="form-section-header">Thông tin bệnh viện</div><div class="form-section-body">
+      <div class="form-row"><div class="form-group"><label>Hạng bệnh viện <span class="req">*</span></label><select class="form-control"><option>Hạng đặc biệt</option><option selected>Hạng I</option><option>Hạng II</option><option>Hạng III</option><option>Hạng IV</option></select></div><div class="form-group"><label>Loại hình <span class="req">*</span></label><select class="form-control"><option selected>Công lập</option><option>Tư nhân</option></select></div></div>
+      <p style="font-size:12px;color:var(--text-muted);margin-top:8px">Hạng bệnh viện ảnh hưởng đến hệ số phụ cấp ưu đãi nghề và mức trần giá dịch vụ BHYT.</p>
+    </div></div>
+  </div>
+</div>
+
+    </div><!-- /page-content -->
+  </div><!-- /main-content -->
+</div><!-- /app-layout -->
+
+<script>
+const titles={dashboard:'Tổng quan',normsheet:'Phiếu ĐMKTKT',normdetail:'Chi tiết phiếu ĐMKTKT',costing:'Mô phỏng giá thành',procedure:'Quy trình kỹ thuật',procdetail:'Chi tiết quy trình',masterdata:'Dịch vụ kỹ thuật',svcdetail:'Chi tiết DVKT',staff:'Chức danh nhân sự',staffdetail:'Chi tiết chức danh',consumable:'Vật tư tiêu hao',reagent:'Hóa chất / Sinh phẩm',equipment:'Thiết bị y tế',legal:'Văn bản pháp lý',report:'Báo cáo & Phân tích',settings:'Cài đặt hệ thống'};
+
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  if(event&&event.target){const ni=event.target.closest('.nav-item');if(ni)ni.classList.add('active')}
+  document.getElementById('bc').textContent=titles[id]||id;
+  document.querySelector('.page-content').scrollTop=0;
+}
+
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('collapsed')}
+
+function showSubTab(prefix,name,btn){
+  const parent=btn.closest('.page');
+  parent.querySelectorAll('.sub-tab-content').forEach(s=>{s.classList.remove('active')});
+  document.getElementById(prefix+'-'+name).classList.add('active');
+  btn.parentElement.querySelectorAll('.tab-btn').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+document.querySelectorAll('.filter-chip').forEach(c=>{c.addEventListener('click',function(){this.parentElement.querySelectorAll('.filter-chip').forEach(x=>x.classList.remove('active'));this.classList.add('active')})});
+
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='k'){e.preventDefault();document.querySelector('.search-box input').focus()}});
+</script>
+</body>
+</html>
